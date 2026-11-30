@@ -6,7 +6,7 @@ use arc_swap::ArcSwap;
 use color_eyre::eyre::{eyre, Result};
 use itertools::Itertools;
 use mutual_tls::{AuthenticationLevel, AuthenticationLevelResolver};
-use rustls::crypto::ring::sign::any_supported_type;
+use rustls::crypto::aws_lc_rs::sign::any_supported_type;
 use rustls::pki_types::PrivateKeyDer;
 use rustls::server::{ClientHello, ResolvesServerCert};
 use rustls::sign::CertifiedKey;
