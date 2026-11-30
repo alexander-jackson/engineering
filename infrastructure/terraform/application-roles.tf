@@ -73,9 +73,9 @@ module "application_role" {
   policy_json      = each.value
 
   instance_roles = {
-    primary = {
-      name = module.primary.role_name
-      arn  = module.primary.role_arn
+    secondary = {
+      name = module.secondary.role_name
+      arn  = module.secondary.role_arn
     }
   }
 }

@@ -4,6 +4,27 @@
 sudo apt update
 sudo apt install -y apt-transport-https ca-certificates curl software-properties-common awscli
 
+# Add a swap file, these instances are small enough that large package upgrades
+# (e.g. `unattended-upgrades`) can otherwise exhaust memory and trigger the OOM killer
+if [ ! -f /swapfile ]; then
+    sudo fallocate -l 1G /swapfile
+    sudo chmod 600 /swapfile
+    sudo mkswap /swapfile
+fi
+sudo swapon /swapfile || true
+
+if ! grep -q '^/swapfile' /etc/fstab; then
+    echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+fi
+
+# Prefer dropping page cache over swapping, so swap acts as a safety net
+echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-swap.conf
+sudo sysctl -p /etc/sysctl.d/99-swap.conf
+
+# Disable services that aren't useful on a headless server, to save memory
+sudo systemctl disable --now ModemManager.service udisks2.service multipathd.service multipathd.socket || true
+sudo systemctl mask ModemManager.service udisks2.service multipathd.service multipathd.socket || true
+
 # Handle extra EBS volume if configured
 if [ -n "${extra_volume_device}" ]; then
     echo "Looking for extra EBS volume (specified as ${extra_volume_device})"

@@ -5,12 +5,13 @@ variable "name" {
 
 variable "instance" {
   type = object({
-    ami       = string
-    vpc_id    = string
-    subnet_id = string
-    type      = string
+    ami                 = string
+    vpc_id              = string
+    subnet_id           = string
+    type                = string
+    root_volume_size_gb = optional(number)
   })
-  description = "Parameters for the underlying EC2 instance"
+  description = "Parameters for the underlying EC2 instance (the root volume uses the AMI's default size unless specified)"
 }
 
 variable "configuration" {

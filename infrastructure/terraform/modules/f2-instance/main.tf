@@ -229,6 +229,14 @@ resource "aws_instance" "this" {
   vpc_security_group_ids = [aws_security_group.this.id]
   iam_instance_profile   = aws_iam_instance_profile.this.name
 
+  dynamic "root_block_device" {
+    for_each = var.instance.root_volume_size_gb != null ? [var.instance.root_volume_size_gb] : []
+
+    content {
+      volume_size = root_block_device.value
+    }
+  }
+
   metadata_options {
     # Since we'll be running containers, we need an extra hop
     http_endpoint               = "enabled"
