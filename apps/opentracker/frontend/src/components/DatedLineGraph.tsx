@@ -111,7 +111,7 @@ const DatedLineGraph = (props: Props) => {
   const predictions = computePredictions(labels, m, b);
 
   const generateTooltipTitle = (points: Array<TooltipItem<"line">>): string => {
-    return DateTime.fromMillis(points[0].parsed.x).toLocaleString(
+    return DateTime.fromMillis(points[0].parsed.x!).toLocaleString(
       DateTime.DATE_MED_WITH_WEEKDAY,
     );
   };

@@ -54,7 +54,18 @@ const DoughnutChart = ({ hoverLabel, segments }: DoughnutChartProps) => {
       <div id="canvas-wrapper" style={{ height: "30vh" }}>
         <Doughnut
           data={data}
-          options={{ responsive: true, maintainAspectRatio: false }}
+          options={{
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: () => "",
+                  label: (item) => `${item.label}: ${item.formattedValue}%`,
+                },
+              },
+            },
+          }}
         />
       </div>
     </Container>
