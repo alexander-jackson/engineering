@@ -15,8 +15,10 @@ interface FormState {
 
 const UpdatePasswordForm = () => {
   const { register, handleSubmit } = useForm<FormState>();
-  const mutation = useMutation((payload: FormState) => {
-    return axios.post(`/profile/update-password`, payload);
+  const mutation = useMutation({
+    mutationFn: (payload: FormState) => {
+      return axios.post(`/profile/update-password`, payload);
+    },
   });
 
   return (

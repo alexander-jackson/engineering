@@ -3,23 +3,24 @@ import { fetchWorkout, updateWorkout, deleteWorkout } from "~/api/workouts";
 import { Exercise } from "~/shared/types";
 
 export const useWorkout = (recorded: string) => {
-  return useQuery(["workout", recorded], () => fetchWorkout(recorded), {
+  return useQuery({
+    queryKey: ["workout", recorded],
+    queryFn: () => fetchWorkout(recorded),
     enabled: !!recorded,
     retry: false,
-    onError: () => {
-      // Return empty array on 404
-      return { data: [] };
-    },
   });
 };
 
 export const useUpdateWorkout = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(updateWorkout, {
+  return useMutation({
+    mutationFn: updateWorkout,
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries(["workout", variables.recorded]);
-      queryClient.invalidateQueries(["workouts"]); // Historical workouts
+      queryClient.invalidateQueries({
+        queryKey: ["workout", variables.recorded],
+      });
+      queryClient.invalidateQueries({ queryKey: ["workouts"] }); // Historical workouts
     },
   });
 };
@@ -27,10 +28,11 @@ export const useUpdateWorkout = () => {
 export const useDeleteWorkout = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(deleteWorkout, {
+  return useMutation({
+    mutationFn: deleteWorkout,
     onSuccess: (_, recorded) => {
-      queryClient.invalidateQueries(["workout", recorded]);
-      queryClient.invalidateQueries(["workouts"]); // Historical workouts
+      queryClient.invalidateQueries({ queryKey: ["workout", recorded] });
+      queryClient.invalidateQueries({ queryKey: ["workouts"] }); // Historical workouts
     },
   });
 };

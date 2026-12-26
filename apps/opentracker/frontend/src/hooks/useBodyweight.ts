@@ -36,17 +36,15 @@ const findInsertionIndex = (
 };
 
 export const useBodyweights = () => {
-  return useQuery(["bodyweights"], fetchAllBodyweights);
+  return useQuery({ queryKey: ["bodyweights"], queryFn: fetchAllBodyweights });
 };
 
 export const useBodyweightByDate = (recorded: string) => {
-  return useQuery(
-    ["bodyweight", recorded],
-    () => fetchBodyweightByDate(recorded),
-    {
-      enabled: !!recorded,
-    },
-  );
+  return useQuery({
+    queryKey: ["bodyweight", recorded],
+    queryFn: () => fetchBodyweightByDate(recorded),
+    enabled: !!recorded,
+  });
 };
 
 export const useUpdateBodyweight = () => {
@@ -57,10 +55,11 @@ export const useUpdateBodyweight = () => {
     Error,
     { recorded: string; bodyweight: number },
     { previous: BodyweightResponse | undefined }
-  >(updateBodyweight, {
+  >({
+    mutationFn: updateBodyweight,
     onMutate: async (params) => {
       // Cancel in-flight queries
-      await queryClient.cancelQueries(["bodyweights"]);
+      await queryClient.cancelQueries({ queryKey: ["bodyweights"] });
 
       // Save previous state
       const previous = queryClient.getQueryData<BodyweightResponse>([
@@ -104,7 +103,7 @@ export const useUpdateBodyweight = () => {
     },
     onSettled: () => {
       // Refetch after mutation
-      queryClient.invalidateQueries(["bodyweights"]);
+      queryClient.invalidateQueries({ queryKey: ["bodyweights"] });
     },
   });
 };
@@ -117,10 +116,11 @@ export const useDeleteBodyweight = () => {
     Error,
     string,
     { previous: BodyweightResponse | undefined }
-  >(deleteBodyweight, {
+  >({
+    mutationFn: deleteBodyweight,
     onMutate: async (recorded) => {
       // Cancel in-flight queries
-      await queryClient.cancelQueries(["bodyweights"]);
+      await queryClient.cancelQueries({ queryKey: ["bodyweights"] });
 
       // Save previous state
       const previous = queryClient.getQueryData<BodyweightResponse>([
@@ -155,7 +155,7 @@ export const useDeleteBodyweight = () => {
     },
     onSettled: () => {
       // Refetch after mutation
-      queryClient.invalidateQueries(["bodyweights"]);
+      queryClient.invalidateQueries({ queryKey: ["bodyweights"] });
     },
   });
 };

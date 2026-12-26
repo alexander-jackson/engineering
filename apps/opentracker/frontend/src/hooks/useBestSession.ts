@@ -23,21 +23,19 @@ export const useBestSession = (
   description?: string,
   currentDate?: string,
 ) => {
-  return useQuery(
-    ["bestSession", variant, description, currentDate],
-    () =>
+  return useQuery({
+    queryKey: ["bestSession", variant, description, currentDate],
+    queryFn: () =>
       fetchBestSession({
         variant: variant!,
         description: description!,
         currentDate: currentDate!,
       }),
-    {
-      enabled:
-        !!variant &&
-        variant !== ExerciseVariant.Unknown &&
-        !!description &&
-        description.trim() !== "" &&
-        !!currentDate,
-    },
-  );
+    enabled:
+      !!variant &&
+      variant !== ExerciseVariant.Unknown &&
+      !!description &&
+      description.trim() !== "" &&
+      !!currentDate,
+  });
 };
