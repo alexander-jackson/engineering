@@ -4,7 +4,7 @@ export const register = async (params: {
   email: string;
   password: string;
 }): Promise<string> => {
-  const response = await axios.post<string>(`/register`, {
+  const response = await axios.put<string>(`/register`, {
     email: params.email,
     password: params.password,
   });
