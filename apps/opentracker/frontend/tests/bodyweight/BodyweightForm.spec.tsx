@@ -70,12 +70,12 @@ test("users can submit the initial form", async () => {
   });
 });
 
-test("users can change the date", async () => {
+test("users can change the date", () => {
   render(<BodyweightForm />);
 
   // Find the recorded field and change it
   const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(inputField, SELECTED_DATE);
+  fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Expect the value to be correct
   expect(inputField.value).toBe(SELECTED_DATE);
@@ -86,7 +86,7 @@ test("changing the date loads the bodyweight for that day", async () => {
 
   // Find the recorded field and change it
   const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(inputField, SELECTED_DATE);
+  fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Check that the loaded bodyweight is correct
   await waitFor(() =>
@@ -101,7 +101,7 @@ test("users can submit forms after changing the date", async () => {
 
   // Find the recorded field and change it
   const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(inputField, SELECTED_DATE);
+  fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Check that the loaded bodyweight is correct
   await waitFor(() =>
@@ -124,7 +124,7 @@ test("users can change their bodyweight", async () => {
 
   // Find the recorded field and change it
   const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(inputField, SELECTED_DATE);
+  fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   const bodyweightField = screen.getByLabelText(BODYWEIGHT_LABEL);
 
@@ -134,8 +134,8 @@ test("users can change their bodyweight", async () => {
   );
 
   // Change the bodyweight value
-  userEvent.clear(bodyweightField);
-  userEvent.type(bodyweightField, CHANGED_BODYWEIGHT.toString());
+  await userEvent.clear(bodyweightField);
+  await userEvent.type(bodyweightField, CHANGED_BODYWEIGHT.toString());
 
   // Try and submit the form
   fireEvent.click(screen.getByText("Submit"));
@@ -162,7 +162,7 @@ test("users can delete their bodyweight values", async () => {
 
   // Find the delete button and click it
   const deleteButton = screen.getByText("Delete");
-  userEvent.click(deleteButton);
+  await userEvent.click(deleteButton);
 
   // Ensure we removed the current value
   await waitFor(() =>

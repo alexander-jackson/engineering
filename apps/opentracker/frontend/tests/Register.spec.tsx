@@ -28,11 +28,11 @@ test("users can register", async () => {
   const emailInput = screen.getByLabelText("Email address");
   const passwordInput = screen.getByLabelText("Password");
 
-  userEvent.type(emailInput, EMAIL);
-  userEvent.type(passwordInput, PASSWORD);
+  await userEvent.type(emailInput, EMAIL);
+  await userEvent.type(passwordInput, PASSWORD);
 
   // Click the submit button
-  userEvent.click(screen.getAllByText("Register").at(1));
+  await userEvent.click(screen.getAllByText("Register").at(1));
 
   // Wait until we can see the dashboard
   await waitFor(() => expect(screen.getByText("Dashboard")).toBeDefined());
@@ -51,11 +51,11 @@ test("failed registrations do not show the dashboard", async () => {
   const emailInput = screen.getByLabelText("Email address");
   const passwordInput = screen.getByLabelText("Password");
 
-  userEvent.type(emailInput, EMAIL);
-  userEvent.type(passwordInput, PASSWORD);
+  await userEvent.type(emailInput, EMAIL);
+  await userEvent.type(passwordInput, PASSWORD);
 
   // Click the submit button
-  userEvent.click(screen.getAllByText("Register").at(1));
+  await userEvent.click(screen.getAllByText("Register").at(1));
 
   await expect(
     waitFor(() => screen.getByText("Dashboard")),

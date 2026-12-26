@@ -1,6 +1,6 @@
 import axios, { AxiosInstance } from "axios";
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
@@ -64,7 +64,7 @@ const queryClient = new QueryClient({
   },
 });
 
-ReactDOM.render(
+createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
@@ -74,5 +74,4 @@ ReactDOM.render(
       </QueryClientProvider>
     </Provider>
   </React.StrictMode>,
-  document.getElementById("root"),
 );
