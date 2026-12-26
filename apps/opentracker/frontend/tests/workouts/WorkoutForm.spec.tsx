@@ -1,4 +1,4 @@
-import { rest } from "msw";
+import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import {
   screen,
@@ -53,23 +53,23 @@ const EXERCISES_FOR_TODAY = [
 const UNIQUE_EXERCISES = ["Competition", "Pause"];
 
 const server = setupServer(
-  rest.get(endpoint(`/workouts/${CURRENT_DATE}`), (req, res, ctx) => {
-    return res(ctx.json(EXERCISES_FOR_TODAY));
+  http.get(endpoint(`/workouts/${CURRENT_DATE}`), () => {
+    return HttpResponse.json(EXERCISES_FOR_TODAY);
   }),
-  rest.get(endpoint(`/workouts/${SELECTED_DATE}`), (req, res, ctx) => {
-    return res(ctx.json(EXERCISES_FOR_SELECTED));
+  http.get(endpoint(`/workouts/${SELECTED_DATE}`), () => {
+    return HttpResponse.json(EXERCISES_FOR_SELECTED);
   }),
-  rest.get(endpoint(`/workouts/${DATE_WITH_NO_EXERCISES}`), (req, res, ctx) => {
-    return res(ctx.status(404));
+  http.get(endpoint(`/workouts/${DATE_WITH_NO_EXERCISES}`), () => {
+    return new HttpResponse(null, { status: 404 });
   }),
-  rest.post(endpoint(`/exercises/unique`), (req, res, ctx) => {
-    return res(ctx.json(UNIQUE_EXERCISES));
+  http.post(endpoint(`/exercises/unique`), () => {
+    return HttpResponse.json(UNIQUE_EXERCISES);
   }),
-  rest.put(endpoint(`/workouts/${CURRENT_DATE}`), (req, res, ctx) => {
-    return res(ctx.status(200));
+  http.put(endpoint(`/workouts/${CURRENT_DATE}`), () => {
+    return new HttpResponse(null, { status: 200 });
   }),
-  rest.put(endpoint(`/workouts/${SELECTED_DATE}`), (req, res, ctx) => {
-    return res(ctx.status(200));
+  http.put(endpoint(`/workouts/${SELECTED_DATE}`), () => {
+    return new HttpResponse(null, { status: 200 });
   }),
 );
 

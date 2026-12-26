@@ -11,29 +11,27 @@
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/jest": "^27.0.1",
+    "@types/jest": "^30.0.0",
     "@types/luxon": "^2.0.8",
     "@types/node": "^16.7.13",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
     "axios": "^1.23.0",
-    "babel-jest": "^27.4.2",
+    "babel-jest": "^30.5.2",
     "babel-preset-react-app": "^10.0.1",
     "browserslist": "^4.23.3",
     "chart.js": "^3.7.0",
     "chartjs-adapter-luxon": "=1.1.0",
     "fuse.js": "^6.6.2",
     "identity-obj-proxy": "^3.0.0",
-    "jest": "^27.4.3",
-    "jest-resolve": "^27.4.2",
-    "jest-watch-typeahead": "^1.0.0",
+    "jest": "^30.5.2",
+    "jest-watch-typeahead": "^3.0.1",
     "luxon": "^2.3.0",
     "postcss": "^8.4.41",
     "postcss-flexbugs-fixes": "^5.0.2",
     "postcss-normalize": "^10.0.1",
     "postcss-preset-env": "^7.0.1",
     "react": "^18.3.1",
-    "react-app-polyfill": "^3.0.0",
     "react-bootstrap": "^2.10.4",
     "react-bootstrap-icons": "^1.11.4",
     "react-chartjs-2": "^4.0.0",
@@ -66,7 +64,9 @@
     "@rsbuild/core": "^1.7.1",
     "@rsbuild/plugin-react": "^1.4.2",
     "@rsbuild/plugin-svgr": "^1.2.3",
-    "msw": "^0.36.8",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fixed-jsdom": "^0.0.11",
+    "msw": "^2.15.0",
     "prettier": "3.3.3"
   },
   "jest": {
@@ -78,22 +78,30 @@
       "src/**/*.{js,jsx,ts,tsx}",
       "!src/**/*.d.ts"
     ],
-    "setupFiles": [
-      "react-app-polyfill/jsdom",
-      "<rootDir>/tests/setup.js"
-    ],
     "setupFilesAfterEnv": [],
     "testMatch": [
       "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
       "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}",
       "<rootDir>/tests/**/*.{spec,test}.{js,jsx,ts,tsx}"
     ],
-    "testEnvironment": "jsdom",
+    "testEnvironment": "jest-fixed-jsdom",
     "transform": {
-      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": "babel-jest"
+      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": [
+        "babel-jest",
+        {
+          "presets": [
+            [
+              "react-app",
+              {
+                "runtime": "automatic"
+              }
+            ]
+          ]
+        }
+      ]
     },
     "transformIgnorePatterns": [
-      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|mjs|cjs|ts|tsx)$",
+      "[/\\\\]node_modules[/\\\\](?!(rettime|until-async|@open-draft[/\\\\]deferred-promise)[/\\\\]).+\\.(js|jsx|mjs|cjs|ts|tsx)$",
       "^.+\\.module\\.(css|sass|scss)$"
     ],
     "modulePaths": [],
@@ -105,6 +113,7 @@
     "moduleFileExtensions": [
       "web.js",
       "js",
+      "mjs",
       "web.ts",
       "ts",
       "web.tsx",
@@ -119,15 +128,5 @@
       "jest-watch-typeahead/testname"
     ],
     "resetMocks": true
-  },
-  "babel": {
-    "presets": [
-      [
-        "react-app",
-        {
-          "runtime": "automatic"
-        }
-      ]
-    ]
   }
 }

@@ -1,4 +1,4 @@
-import { rest } from "msw";
+import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -16,20 +16,20 @@ const CURRENT_BODYWEIGHT = 82.5;
 const CHANGED_BODYWEIGHT = 81.4;
 
 const server = setupServer(
-  rest.get(endpoint(`/bodyweights/${CURRENT_DATE}`), (req, res, ctx) => {
-    return res(ctx.json({ bodyweight: CURRENT_BODYWEIGHT }));
+  http.get(endpoint(`/bodyweights/${CURRENT_DATE}`), () => {
+    return HttpResponse.json({ bodyweight: CURRENT_BODYWEIGHT });
   }),
-  rest.get(endpoint(`/bodyweights/${SELECTED_DATE}`), (req, res, ctx) => {
-    return res(ctx.json({ bodyweight: SELECTED_BODYWEIGHT }));
+  http.get(endpoint(`/bodyweights/${SELECTED_DATE}`), () => {
+    return HttpResponse.json({ bodyweight: SELECTED_BODYWEIGHT });
   }),
-  rest.put(endpoint(`/bodyweights/${CURRENT_DATE}`), (req, res, ctx) => {
-    return res(ctx.status(200));
+  http.put(endpoint(`/bodyweights/${CURRENT_DATE}`), () => {
+    return new HttpResponse(null, { status: 200 });
   }),
-  rest.put(endpoint(`/bodyweights/${SELECTED_DATE}`), (req, res, ctx) => {
-    return res(ctx.status(200));
+  http.put(endpoint(`/bodyweights/${SELECTED_DATE}`), () => {
+    return new HttpResponse(null, { status: 200 });
   }),
-  rest.delete(endpoint(`/bodyweights/${CURRENT_DATE}`), (req, res, ctx) => {
-    return res(ctx.status(200));
+  http.delete(endpoint(`/bodyweights/${CURRENT_DATE}`), () => {
+    return new HttpResponse(null, { status: 200 });
   }),
 );
 
