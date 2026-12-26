@@ -1,4 +1,5 @@
-FROM node:23.3.0-alpine3.19 as builder
+FROM node:26.15.1-alpine3.25 AS builder
+RUN npm install --global yarn@1.22.22
 COPY . .
 RUN yarn install
 RUN yarn build
