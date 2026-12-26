@@ -70,24 +70,28 @@ const anyPresent = (overview?: VolumeOverview): boolean => {
 };
 
 const WeeklyVolumeStatistics = () => {
-  const { data: lastWeek } = useQuery<VolumeOverview>(
-    ["volume-overview-past-week"],
-    () =>
-      axios
-        .get("/workouts/statistics", {
-          params: { end: DateTime.now().toJSDate() },
-        })
-        .then((response) => response.data),
-  );
+  const fetchVolumeOverview = (
+    key: string,
+    endDateTime: DateTime,
+  ): VolumeOverview | undefined => {
+    const end = endDateTime.toJSDate();
 
-  const { data: weekBefore } = useQuery<VolumeOverview>(
-    ["volume-overview-week-before"],
-    () =>
+    const { data } = useQuery<VolumeOverview>([key], () =>
       axios
         .get("/workouts/statistics", {
-          params: { end: DateTime.now().minus({ weeks: 1 }).toJSDate() },
+          params: { end },
         })
         .then((response) => response.data),
+    );
+
+    return data;
+  };
+
+  const now = DateTime.now();
+  const lastWeek = fetchVolumeOverview("volume-overview-past-week", now);
+  const weekBefore = fetchVolumeOverview(
+    "volume-overview-week-before",
+    now.minus({ weeks: 1 }),
   );
 
   if (!anyPresent(lastWeek)) {
