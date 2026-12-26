@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navigate } from "react-router";
 
 import { useAppDispatch } from "~/store/hooks";
@@ -6,7 +7,9 @@ import { logout } from "~/store/reducers/userSlice";
 const Logout = () => {
   const dispatch = useAppDispatch();
 
-  dispatch(logout());
+  useEffect(() => {
+    dispatch(logout());
+  }, [dispatch]);
 
   return <Navigate to="/" />;
 };
