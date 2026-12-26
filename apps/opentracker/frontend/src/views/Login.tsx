@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import axios, { AxiosError } from "axios";
 import { ConnectedProps } from "react-redux";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import Button from "react-bootstrap/Button";

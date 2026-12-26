@@ -1,8 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import { render as rtlRender } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { createMemoryHistory } from "history";
+import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { reducer } from "~/store";
@@ -20,7 +19,6 @@ const render = (
     ...renderOptions
   } = {},
 ) => {
-  const history = createMemoryHistory();
   const queryClient = new QueryClient();
 
   if (!routerSettings) {

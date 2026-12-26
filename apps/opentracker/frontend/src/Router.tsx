@@ -1,4 +1,4 @@
-import { Route, Routes, Navigate, useLocation } from "react-router-dom";
+import { Route, Routes, Navigate, useLocation } from "react-router";
 
 import Welcome from "~/views/Welcome";
 import Register from "~/views/Register";

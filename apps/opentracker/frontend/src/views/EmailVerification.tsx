@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import Container from "react-bootstrap/Container";
 import { EnvelopeOpenFill } from "react-bootstrap-icons";

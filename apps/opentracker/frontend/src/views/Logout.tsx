@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from "react-router";
 
 import { useAppDispatch } from "~/store/hooks";
 import { logout } from "~/store/reducers/userSlice";
