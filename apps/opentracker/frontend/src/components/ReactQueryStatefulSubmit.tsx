@@ -4,7 +4,7 @@ import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
 import Spinner from "react-bootstrap/Spinner";
 
-type QueryState = "loading" | "error" | "success" | "idle";
+type QueryState = "pending" | "error" | "success" | "idle";
 
 interface ServerError {
   message?: string;
@@ -24,7 +24,7 @@ const ReactQueryStatefulSubmit = ({ text, variant, state, error }: Props) => {
     <Fragment>
       <Button variant={variant || "primary"} type="submit" className="w-100">
         {text || "Submit"}
-        {state === "loading" && (
+        {state === "pending" && (
           <Spinner
             animation="border"
             role="status-pending"

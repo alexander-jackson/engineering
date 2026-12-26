@@ -71,9 +71,9 @@ const renderWorkout = (workout: DatedWorkout, index: number) => {
 const HistoricalWorkouts = () => {
   const [dateRange, setDateRange] = useState<DateRange>(defaultDateRange);
 
-  const { isLoading, data: workouts } = useQuery(
-    ["workouts", dateRange],
-    () => {
+  const { isPending, data: workouts } = useQuery({
+    queryKey: ["workouts", dateRange],
+    queryFn: () => {
       const { start, end } = dateRange;
 
       return axios
@@ -82,9 +82,9 @@ const HistoricalWorkouts = () => {
         })
         .then((response) => response.data);
     },
-  );
+  });
 
-  if (isLoading) {
+  if (isPending) {
     return <p>Loading</p>;
   }
 

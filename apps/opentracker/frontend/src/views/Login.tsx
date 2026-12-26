@@ -31,16 +31,14 @@ const Login = () => {
   const navigate = useNavigate();
   const locationState = useLocation().state as LocationState;
 
-  const login = useMutation(
-    (payload: LoginFormState) => {
+  const login = useMutation({
+    mutationFn: (payload: LoginFormState) => {
       return axios.put("/login", payload).then((res) => res.data);
     },
-    {
-      onSuccess: (token: string) => {
-        dispatch(setToken(token));
-      },
+    onSuccess: (token: string) => {
+      dispatch(setToken(token));
     },
-  );
+  });
 
   useEffect(() => {
     if (token) {

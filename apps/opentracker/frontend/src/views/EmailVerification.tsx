@@ -16,12 +16,12 @@ interface VerificationStatus {
 }
 
 const EmailVerification = () => {
-  const { data } = useQuery<VerificationStatus>(
-    ["email-verification-status"],
-    () => {
+  const { data } = useQuery<VerificationStatus>({
+    queryKey: ["email-verification-status"],
+    queryFn: () => {
       return axios.get("/email/status").then((response) => response.data);
     },
-  );
+  });
 
   if (!data) {
     return null;

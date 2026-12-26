@@ -24,7 +24,8 @@ const Register = () => {
 
   const navigate = useNavigate();
 
-  const mutation = useMutation(registerApi, {
+  const mutation = useMutation({
+    mutationFn: registerApi,
     onSuccess: (token: string) => {
       dispatch(setToken(token));
       navigate("/email-verification");

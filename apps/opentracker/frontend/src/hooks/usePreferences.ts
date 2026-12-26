@@ -6,15 +6,16 @@ import {
 } from "~/api/preferences";
 
 export const useUserPreferences = () => {
-  return useQuery(["preferences"], fetchPreferences);
+  return useQuery({ queryKey: ["preferences"], queryFn: fetchPreferences });
 };
 
 export const useUpdatePreferences = () => {
   const queryClient = useQueryClient();
 
-  return useMutation(updatePreferences, {
+  return useMutation({
+    mutationFn: updatePreferences,
     onSuccess: () => {
-      queryClient.invalidateQueries(["preferences"]);
+      queryClient.invalidateQueries({ queryKey: ["preferences"] });
     },
   });
 };

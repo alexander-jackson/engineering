@@ -76,13 +76,15 @@ const WeeklyVolumeStatistics = () => {
   ): VolumeOverview | undefined => {
     const end = endDateTime.toJSDate();
 
-    const { data } = useQuery<VolumeOverview>([key], () =>
-      axios
-        .get("/workouts/statistics", {
-          params: { end },
-        })
-        .then((response) => response.data),
-    );
+    const { data } = useQuery<VolumeOverview>({
+      queryKey: [key],
+      queryFn: () =>
+        axios
+          .get("/workouts/statistics", {
+            params: { end },
+          })
+          .then((response) => response.data),
+    });
 
     return data;
   };

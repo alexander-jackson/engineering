@@ -23,21 +23,19 @@ export const useLastSession = (
   description?: string,
   currentDate?: string,
 ) => {
-  return useQuery(
-    ["lastSession", variant, description, currentDate],
-    () =>
+  return useQuery({
+    queryKey: ["lastSession", variant, description, currentDate],
+    queryFn: () =>
       fetchLastSession({
         variant: variant!,
         description: description!,
         currentDate: currentDate!,
       }),
-    {
-      enabled:
-        !!variant &&
-        variant !== ExerciseVariant.Unknown &&
-        !!description &&
-        description.trim() !== "" &&
-        !!currentDate,
-    },
-  );
+    enabled:
+      !!variant &&
+      variant !== ExerciseVariant.Unknown &&
+      !!description &&
+      description.trim() !== "" &&
+      !!currentDate,
+  });
 };
