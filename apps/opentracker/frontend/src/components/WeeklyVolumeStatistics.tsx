@@ -29,6 +29,10 @@ const VolumePill = ({ name, lastWeek, weekBefore }: VolumePillProps) => {
     return null;
   }
 
+  const formatter = new Intl.NumberFormat("en-GB", {
+    maximumFractionDigits: 2,
+  });
+
   return (
     <Col key={name}>
       <div className="d-flex align-items-center border border-secondary rounded p-3 mb-2">
@@ -43,7 +47,7 @@ const VolumePill = ({ name, lastWeek, weekBefore }: VolumePillProps) => {
         </div>
         <div className="flex-grow-1 ms-3">{name}</div>
         <div className="me-3">
-          {lastWeek}kg{" "}
+          {formatter.format(lastWeek)}kg{" "}
           {lastWeek && weekBefore ? (
             <PercentageChange prior={weekBefore} current={lastWeek} />
           ) : null}

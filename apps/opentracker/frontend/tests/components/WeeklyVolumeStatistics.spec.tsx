@@ -26,10 +26,30 @@ describe("WeeklyVolumeStatistics (component)", () => {
     // Render the component itself
     render(<WeeklyVolumeStatistics />);
 
-    await waitFor(() => expect(screen.getByText("1000kg")).toBeDefined());
+    await waitFor(() => expect(screen.getByText("1,000kg")).toBeDefined());
     await waitFor(() => expect(screen.getByText("500kg")).toBeDefined());
-    await waitFor(() => expect(screen.getByText("2000kg")).toBeDefined());
+    await waitFor(() => expect(screen.getByText("2,000kg")).toBeDefined());
     await waitFor(() => expect(screen.getByText("250kg")).toBeDefined());
+  });
+
+  test("rounds values to 2 decimal places where necessary", async () => {
+    server.use(
+      rest.get(endpoint("/workouts/statistics"), (req, res, ctx) => {
+        return res(
+          ctx.json({
+            squatVolumePastWeek: 1000.234,
+            benchVolumePastWeek: 750.1234,
+            deadliftVolumePastWeek: 0.9876,
+          }),
+        );
+      }),
+    );
+
+    render(<WeeklyVolumeStatistics />);
+
+    await waitFor(() => expect(screen.getByText("1,000.23kg")).toBeDefined());
+    await waitFor(() => expect(screen.getByText("750.12kg")).toBeDefined());
+    await waitFor(() => expect(screen.getByText("0.99kg")).toBeDefined());
   });
 
   test("should render nothing if no statistics for the last week", async () => {
