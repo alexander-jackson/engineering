@@ -25,7 +25,7 @@ interface VolumePillProps {
 }
 
 const VolumePill = ({ name, lastWeek, weekBefore }: VolumePillProps) => {
-  if (lastWeek === null) {
+  if (!lastWeek) {
     return null;
   }
 
