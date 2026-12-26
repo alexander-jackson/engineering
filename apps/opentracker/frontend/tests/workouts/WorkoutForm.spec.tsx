@@ -88,7 +88,7 @@ test("users can change the recorded date", () => {
 
   // Change the value by picking a date
   const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(recordedInput, SELECTED_DATE);
+  fireEvent.change(recordedInput, { target: { value: SELECTED_DATE } });
 
   expect(recordedInput.value).toBe(SELECTED_DATE);
 });
@@ -97,7 +97,8 @@ test("changing the date updates the displayed exercises", async () => {
   render(<WorkoutForm />);
 
   // Change the date
-  userEvent.type(screen.getByLabelText(RECORDED_DATE_LABEL), SELECTED_DATE);
+  const dateInput = screen.getByLabelText(RECORDED_DATE_LABEL);
+  fireEvent.change(dateInput, { target: { value: SELECTED_DATE } });
 
   // Check we have the right state
   for (const exercise of EXERCISES_FOR_SELECTED) {
@@ -146,7 +147,7 @@ test("initial form can be used to submit a workout", async () => {
   await waitFor(() => screen.getByText("Add Exercise"));
 
   // Click the `Bench` logo
-  userEvent.click(screen.getByAltText("Bench icon (white)"));
+  await userEvent.click(screen.getByAltText("Bench icon (white)"));
 
   // Fill out the exercise form
   const mappings = [
@@ -157,9 +158,9 @@ test("initial form can be used to submit a workout", async () => {
     { label: "RPE", value: "8.5" },
   ];
 
-  mappings.forEach(({ label, value }) => {
-    userEvent.type(screen.getByLabelText(label), value);
-  });
+  for (const { label, value } of mappings) {
+    await userEvent.type(screen.getByLabelText(label), value);
+  }
 
   // Submit the modal
   fireEvent.click(screen.getByText("Submit"));
@@ -173,7 +174,7 @@ test("date can be changed and then workouts can be uploaded", async () => {
 
   // Change the date
   const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
-  userEvent.type(recordedInput, SELECTED_DATE);
+  fireEvent.change(recordedInput, { target: { value: SELECTED_DATE } });
 
   // Check the workout has loaded
   for (const exercise of EXERCISES_FOR_SELECTED) {
@@ -190,7 +191,7 @@ test("date can be changed and then workouts can be uploaded", async () => {
   await waitFor(() => screen.getByText("Add Exercise"));
 
   // Click the `Bench` logo
-  userEvent.click(screen.getByAltText("Bench icon (white)"));
+  await userEvent.click(screen.getByAltText("Bench icon (white)"));
 
   // Fill out the exercise form
   const mappings = [
@@ -201,9 +202,9 @@ test("date can be changed and then workouts can be uploaded", async () => {
     { label: "RPE", value: "8.5" },
   ];
 
-  mappings.forEach(({ label, value }) => {
-    userEvent.type(screen.getByLabelText(label), value);
-  });
+  for (const { label, value } of mappings) {
+    await userEvent.type(screen.getByLabelText(label), value);
+  }
 
   // Submit the modal
   fireEvent.click(screen.getByRole("button", { name: "modal-submit" }));
@@ -217,7 +218,7 @@ test("deleting the current workout prompts for confirmation", async () => {
 
   // Try and delete the workout
   const button = screen.getByRole("button", { name: "delete-workout" });
-  userEvent.click(button);
+  await userEvent.click(button);
 
   // Check we get a confirmation first
   await waitFor(() => screen.getByText("Delete Workout"));
@@ -228,11 +229,11 @@ test("cancelling the delete workout confirmation does not delete exercises", asy
 
   // Try and delete the workout
   const button = screen.getByRole("button", { name: "delete-workout" });
-  userEvent.click(button);
+  await userEvent.click(button);
 
   // Get the cancellation button
   const cancel = screen.getByRole("button", { name: "cancel-pending-action" });
-  userEvent.click(cancel);
+  await userEvent.click(cancel);
 
   // Validate all the exercises are still here
   for (const exercise of EXERCISES_FOR_TODAY) {
