@@ -1,4 +1,4 @@
-import { rest } from "msw";
+import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { screen, waitFor } from "@testing-library/react";
 
@@ -6,15 +6,13 @@ import render, { endpoint } from "../utils";
 import WeeklyVolumeStatistics from "~/components/WeeklyVolumeStatistics";
 
 const server = setupServer(
-  rest.get(endpoint("/workouts/statistics"), (req, res, ctx) => {
-    return res(
-      ctx.json({
-        squatVolumePastWeek: 1000,
-        benchVolumePastWeek: 500,
-        deadliftVolumePastWeek: 2000,
-        otherVolumePastWeek: 250,
-      }),
-    );
+  http.get(endpoint("/workouts/statistics"), () => {
+    return HttpResponse.json({
+      squatVolumePastWeek: 1000,
+      benchVolumePastWeek: 500,
+      deadliftVolumePastWeek: 2000,
+      otherVolumePastWeek: 250,
+    });
   }),
 );
 
@@ -34,14 +32,12 @@ describe("WeeklyVolumeStatistics (component)", () => {
 
   test("rounds values to 2 decimal places where necessary", async () => {
     server.use(
-      rest.get(endpoint("/workouts/statistics"), (req, res, ctx) => {
-        return res(
-          ctx.json({
-            squatVolumePastWeek: 1000.234,
-            benchVolumePastWeek: 750.1234,
-            deadliftVolumePastWeek: 0.9876,
-          }),
-        );
+      http.get(endpoint("/workouts/statistics"), () => {
+        return HttpResponse.json({
+          squatVolumePastWeek: 1000.234,
+          benchVolumePastWeek: 750.1234,
+          deadliftVolumePastWeek: 0.9876,
+        });
       }),
     );
 
@@ -54,15 +50,13 @@ describe("WeeklyVolumeStatistics (component)", () => {
 
   test("should render nothing if no statistics for the last week", async () => {
     server.use(
-      rest.get(endpoint("/workouts/statistics"), (req, res, ctx) => {
-        return res(
-          ctx.json({
-            squatVolumePastWeek: null,
-            benchVolumePastWeek: null,
-            deadliftVolumePastWeek: null,
-            otherVolumePastWeek: null,
-          }),
-        );
+      http.get(endpoint("/workouts/statistics"), () => {
+        return HttpResponse.json({
+          squatVolumePastWeek: null,
+          benchVolumePastWeek: null,
+          deadliftVolumePastWeek: null,
+          otherVolumePastWeek: null,
+        });
       }),
     );
 
@@ -73,15 +67,13 @@ describe("WeeklyVolumeStatistics (component)", () => {
 
   test("should not show boxes for exercises with no statistics", async () => {
     server.use(
-      rest.get(endpoint("/workouts/statistics"), (req, res, ctx) => {
-        return res(
-          ctx.json({
-            squatVolumePastWeek: 2000,
-            benchVolumePastWeek: 1000,
-            deadliftVolumePastWeek: null,
-            otherVolumePastWeek: null,
-          }),
-        );
+      http.get(endpoint("/workouts/statistics"), () => {
+        return HttpResponse.json({
+          squatVolumePastWeek: 2000,
+          benchVolumePastWeek: 1000,
+          deadliftVolumePastWeek: null,
+          otherVolumePastWeek: null,
+        });
       }),
     );
 

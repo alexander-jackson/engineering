@@ -1,4 +1,4 @@
-import { rest } from "msw";
+import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -10,14 +10,14 @@ const EMAIL = "some@email.com";
 const PASSWORD = "some-password";
 
 const server = setupServer(
-  rest.put(endpoint("/login"), (req, res, ctx) => {
-    return res(ctx.json("something"));
+  http.put(endpoint("/login"), () => {
+    return HttpResponse.json("something");
   }),
-  rest.get(endpoint("/preferences"), (req, res, ctx) => {
-    return res(ctx.json("something"));
+  http.get(endpoint("/preferences"), () => {
+    return HttpResponse.json("something");
   }),
-  rest.get(endpoint("/email/status"), (req, res, ctx) => {
-    return res(ctx.json({ email: "example@address.com", verified: true }));
+  http.get(endpoint("/email/status"), () => {
+    return HttpResponse.json({ email: "example@address.com", verified: true });
   }),
 );
 
@@ -43,8 +43,8 @@ test("users can login", async () => {
 
 test("failed logins do not show the dashboard", async () => {
   server.use(
-    rest.put(endpoint("/login"), (req, res, ctx) => {
-      return res(ctx.status(401));
+    http.put(endpoint("/login"), () => {
+      return new HttpResponse(null, { status: 401 });
     }),
   );
 
