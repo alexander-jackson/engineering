@@ -3,7 +3,7 @@ use std::net::Ipv4Addr;
 use std::path::{Path, PathBuf};
 
 use color_eyre::eyre::{eyre, Context, Result};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 
 use crate::common::Container;
 use crate::config::{ExternalBytes, VolumeDefinition};
@@ -23,7 +23,7 @@ pub async fn create_and_start_container<C: DockerClient>(
     client: &C,
     container: &Container,
     tag: &str,
-    private_key: Option<&RsaPrivateKey>,
+    private_key: Option<&PrivateKey>,
 ) -> Result<StartedContainerDetails> {
     let Container {
         image,
@@ -107,7 +107,7 @@ async fn format_volumes(
     image: &str,
     tag: &str,
     volumes: &HashMap<String, VolumeDefinition>,
-    private_key: Option<&RsaPrivateKey>,
+    private_key: Option<&PrivateKey>,
 ) -> Result<HashMap<String, String>> {
     let mut resolved_volumes = HashMap::new();
 
@@ -187,7 +187,7 @@ async fn pull_image_if_needed<C: DockerClient>(
 
 /// Finds occurrances of content wrapped in `{{ <secret> }}` and decrypts them using the provided
 /// private key, replacing the original content with the decrypted one.
-fn decrypt_content(content: &[u8], private_key: Option<&RsaPrivateKey>) -> Result<Vec<u8>> {
+fn decrypt_content(content: &[u8], private_key: Option<&PrivateKey>) -> Result<Vec<u8>> {
     let Some(private_key) = private_key else {
         return Ok(content.to_vec());
     };

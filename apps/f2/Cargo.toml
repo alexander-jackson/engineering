@@ -27,7 +27,7 @@ itertools = "0.16.0"
 mutual-tls = { git = "https://github.com/alexander-jackson/mutual-tls.git", rev = "8c65d6c", version = "0.1.0" }
 pico-args = "0.5.0"
 rand = "0.10.1"
-rsa = "0.10.0-rc.18"
+rsa = { version = "0.10.0", features = ["pkcs1v15"] }
 rustls = { version = "0.23.20", default-features = false, features = ["aws_lc_rs", "std"] }
 rustls-pemfile = "2.2.0"
 serde = { version = "1.0.228", features = ["derive"] }

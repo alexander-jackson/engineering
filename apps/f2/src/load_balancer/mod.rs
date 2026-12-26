@@ -16,6 +16,7 @@ use hyper_util::rt::{TokioExecutor, TokioIo};
 use hyper_util::server::conn::auto::Builder;
 use mutual_tls::{ConnectionContext, Server, ServerConfiguration};
 use rand::prelude::SmallRng;
+use rustls::crypto::aws_lc_rs;
 use rustls::server::danger::ClientCertVerifier;
 use rustls::server::{NoClientAuth, WebPkiClientVerifier};
 use rustls::RootCertStore;
@@ -160,7 +161,11 @@ impl GracefulTask for LoadBalancer {
 
                         tracing::info!(%added, %ignored, "set up the trust store");
 
-                        WebPkiClientVerifier::builder(Arc::new(store)).build()?
+                        WebPkiClientVerifier::builder_with_provider(
+                            Arc::new(store),
+                            Arc::new(aws_lc_rs::default_provider()),
+                        )
+                        .build()?
                     }
                     None => Arc::new(NoClientAuth),
                 };
@@ -185,9 +190,12 @@ impl GracefulTask for LoadBalancer {
 
         if let Some(listener) = listeners.remove(&Scheme::Tls) {
             if let Some(certificate_resolver) = certificate_resolver.as_ref() {
-                let server_config = rustls::ServerConfig::builder()
-                    .with_no_client_auth()
-                    .with_cert_resolver(certificate_resolver.clone());
+                let server_config = rustls::ServerConfig::builder_with_provider(Arc::new(
+                    aws_lc_rs::default_provider(),
+                ))
+                .with_safe_default_protocol_versions()?
+                .with_no_client_auth()
+                .with_cert_resolver(certificate_resolver.clone());
 
                 let acceptor = TlsAcceptor::from(Arc::new(server_config));
                 let proxy =

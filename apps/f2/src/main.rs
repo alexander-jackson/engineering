@@ -6,7 +6,7 @@ use arc_swap::ArcSwap;
 use color_eyre::eyre::Result;
 use docker::client::{Client, DockerClient};
 use foundation_shutdown::ShutdownCoordinator;
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 use service_registry::ServiceRegistry;
 use tokio::net::TcpListener;
 use tokio::sync::RwLock;
@@ -119,7 +119,7 @@ async fn start_services<C: DockerClient>(
     client: &C,
     services: &HashMap<String, Service>,
     service_registry: &mut ServiceRegistry,
-    private_key: Option<&RsaPrivateKey>,
+    private_key: Option<&PrivateKey>,
 ) -> Result<()> {
     for (name, service) in services {
         service_registry.define(name, service.clone());
