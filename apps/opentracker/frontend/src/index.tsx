@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
+import axios, { AxiosInstance } from "axios";
 import React from "react";
 import ReactDOM from "react-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -39,12 +39,10 @@ const applyAxiosSettings = (axios: AxiosInstance) => {
   axios.defaults.baseURL =
     import.meta.env.PUBLIC_AXIOS_BASE || "http://localhost:3025/api";
 
-  axios.interceptors.request.use((request: AxiosRequestConfig) => {
+  axios.interceptors.request.use((request) => {
     const token = store.getState().user.token;
 
-    if (request.headers) {
-      request.headers.Authorization = `Bearer ${token}`;
-    }
+    request.headers.Authorization = `Bearer ${token}`;
 
     return request;
   });
