@@ -1,7 +1,7 @@
 use std::{collections::HashMap, fmt};
 
 use color_eyre::eyre::{eyre, Result, WrapErr};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 
 use crate::config::{Service, VolumeDefinition};
 use crate::crypto::decrypt;
@@ -12,7 +12,7 @@ pub struct EncryptedEnvironment {
 }
 
 impl EncryptedEnvironment {
-    pub fn decrypt(&self, private_key: Option<&RsaPrivateKey>) -> Result<Environment> {
+    pub fn decrypt(&self, private_key: Option<&PrivateKey>) -> Result<Environment> {
         let mut variables = HashMap::new();
 
         for (key, value) in self.variables.clone().into_iter() {
@@ -78,21 +78,21 @@ mod tests {
 
     use color_eyre::eyre::{eyre, Result};
     use rand::rngs::ThreadRng;
-    use rsa::{Pkcs1v15Encrypt, RsaPrivateKey, RsaPublicKey};
+    use rsa::{Pkcs1v15Encrypt, PrivateKey, PublicKey};
 
     use super::EncryptedEnvironment;
 
-    fn generate_keys() -> Result<(RsaPublicKey, RsaPrivateKey)> {
+    fn generate_keys() -> Result<(PublicKey, PrivateKey)> {
         let mut rng: ThreadRng = rand::rng();
         let bits = 1024;
 
-        let private_key = RsaPrivateKey::new(&mut rng, bits)?;
-        let public_key = RsaPublicKey::from(&private_key);
+        let private_key = PrivateKey::new(&mut rng, bits)?;
+        let public_key = PublicKey::from(&private_key);
 
         Ok((public_key, private_key))
     }
 
-    fn encrypt_and_encode_value(value: &str, public_key: &RsaPublicKey) -> Result<String> {
+    fn encrypt_and_encode_value(value: &str, public_key: &PublicKey) -> Result<String> {
         use base64::{engine::general_purpose, Engine as _};
 
         let mut rng: ThreadRng = rand::rng();
@@ -177,7 +177,11 @@ mod tests {
 
         let decrypted = encrypted_environment.decrypt(Some(&unrelated_private));
 
-        assert!(decrypted.is_err());
+        // PKCS#1 v1.5 implicit rejection means a wrong key can yield synthetic
+        // plaintext instead of an error, but never the original value
+        if let Ok(environment) = decrypted {
+            assert_ne!(environment.variables["key"], plaintext);
+        }
 
         Ok(())
     }

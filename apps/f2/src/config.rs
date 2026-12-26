@@ -7,7 +7,7 @@ use std::path::PathBuf;
 
 use aws_config::BehaviorVersion;
 use color_eyre::eyre::{eyre, Context, Result};
-use rsa::RsaPrivateKey;
+use rsa::PrivateKey;
 use serde::Deserialize;
 
 use crate::crypto::parse_private_key;
@@ -48,7 +48,7 @@ impl Config {
         Ok(config)
     }
 
-    pub async fn get_private_key(&self) -> Result<Option<RsaPrivateKey>> {
+    pub async fn get_private_key(&self) -> Result<Option<PrivateKey>> {
         let private_key = match self.secrets.as_ref() {
             Some(secrets) => {
                 let bytes = secrets.private_key.resolve().await?;
