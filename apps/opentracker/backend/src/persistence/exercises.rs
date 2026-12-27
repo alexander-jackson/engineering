@@ -1,20 +1,24 @@
-use sqlx::PgPool;
+use sqlx::{PgConnection, PgExecutor, PgPool};
 use uuid::Uuid;
 
 use crate::forms::{Exercise, ExerciseVariant};
 use crate::persistence::workouts::DatedExercise;
 
-pub async fn insert(workout_id: Uuid, exercise: &Exercise, pool: &PgPool) -> sqlx::Result<()> {
+pub async fn insert(
+    workout_id: Uuid,
+    exercise: &Exercise,
+    executor: impl PgExecutor<'_>,
+) -> sqlx::Result<()> {
     match exercise.variant {
-        ExerciseVariant::Other => insert_other_exercise(workout_id, exercise, pool).await,
-        _ => insert_structured_exercise(workout_id, exercise, pool).await,
+        ExerciseVariant::Other => insert_other_exercise(workout_id, exercise, executor).await,
+        _ => insert_structured_exercise(workout_id, exercise, executor).await,
     }
 }
 
 async fn insert_structured_exercise(
     workout_id: Uuid,
     exercise: &Exercise,
-    pool: &PgPool,
+    executor: impl PgExecutor<'_>,
 ) -> sqlx::Result<()> {
     tracing::debug!(?exercise, "Inserting a structured exercise");
 
@@ -31,7 +35,7 @@ async fn insert_structured_exercise(
         exercise.sets,
         exercise.rpe,
     )
-    .execute(pool)
+    .execute(executor)
     .await?;
 
     Ok(())
@@ -40,7 +44,7 @@ async fn insert_structured_exercise(
 async fn insert_other_exercise(
     workout_id: Uuid,
     exercise: &Exercise,
-    pool: &PgPool,
+    executor: impl PgExecutor<'_>,
 ) -> sqlx::Result<()> {
     tracing::debug!(?exercise, "Inserting a freeform exercise");
 
@@ -57,7 +61,7 @@ async fn insert_other_exercise(
         exercise.sets,
         exercise.rpe,
     )
-    .execute(pool)
+    .execute(executor)
     .await?;
 
     Ok(())
@@ -158,7 +162,7 @@ pub async fn fetch_for_workout(workout_id: Uuid, pool: &PgPool) -> sqlx::Result<
 pub async fn delete_by_date(
     user_id: Uuid,
     recorded: chrono::NaiveDate,
-    pool: &PgPool,
+    conn: &mut PgConnection,
 ) -> sqlx::Result<()> {
     sqlx::query!(
         r#"
@@ -173,7 +177,7 @@ pub async fn delete_by_date(
         user_id,
         recorded,
     )
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
 
     sqlx::query!(
@@ -189,7 +193,7 @@ pub async fn delete_by_date(
         user_id,
         recorded,
     )
-    .execute(pool)
+    .execute(&mut *conn)
     .await?;
 
     Ok(())

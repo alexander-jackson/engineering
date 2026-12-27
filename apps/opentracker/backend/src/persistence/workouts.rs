@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use sqlx::PgPool;
+use sqlx::{PgExecutor, PgPool};
 use uuid::Uuid;
 
 use crate::forms::{self, ExerciseVariant};
@@ -25,7 +25,7 @@ pub struct DatedWorkout {
 pub async fn create_or_fetch(
     user_id: Uuid,
     recorded: chrono::NaiveDate,
-    pool: &PgPool,
+    executor: impl PgExecutor<'_>,
 ) -> sqlx::Result<Uuid> {
     let uuid = Uuid::new_v4();
 
@@ -48,12 +48,40 @@ pub async fn create_or_fetch(
         user_id,
         recorded,
     )
-    .fetch_one(pool)
+    .fetch_one(executor)
     .await?
     .workout_uid
     .expect("Expression should always return a value");
 
     Ok(workout_uid)
+}
+
+/// Replaces the exercises recorded on a date, creating the workout if needed.
+///
+/// This happens in a single transaction, so a failure leaves the previous exercises in place.
+pub async fn replace(
+    user_id: Uuid,
+    recorded: chrono::NaiveDate,
+    exercises: &[forms::Exercise],
+    pool: &PgPool,
+) -> sqlx::Result<Uuid> {
+    // Dropping the transaction without committing it rolls it back
+    let mut tx = pool.begin().await?;
+
+    // Delete the exercises for this date
+    persistence::exercises::delete_by_date(user_id, recorded, &mut tx).await?;
+
+    // Get the ID of the workout, either by creating a new one or getting the existing one
+    let workout_id = create_or_fetch(user_id, recorded, &mut *tx).await?;
+
+    // Insert each of the exercises based on the returned identifier
+    for exercise in exercises {
+        persistence::exercises::insert(workout_id, exercise, &mut *tx).await?;
+    }
+
+    tx.commit().await?;
+
+    Ok(workout_id)
 }
 
 pub async fn fetch_exercises_for_workout(
@@ -154,8 +182,10 @@ pub async fn delete_by_date(
     recorded: chrono::NaiveDate,
     pool: &PgPool,
 ) -> sqlx::Result<()> {
+    let mut tx = pool.begin().await?;
+
     // Delete the exercises contained
-    persistence::exercises::delete_by_date(user_id, recorded, pool).await?;
+    persistence::exercises::delete_by_date(user_id, recorded, &mut tx).await?;
 
     sqlx::query!(
         r#"
@@ -166,8 +196,10 @@ pub async fn delete_by_date(
         user_id,
         recorded,
     )
-    .execute(pool)
+    .execute(&mut *tx)
     .await?;
+
+    tx.commit().await?;
 
     Ok(())
 }

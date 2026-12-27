@@ -77,16 +77,8 @@ pub async fn upload_workout(
     Path(recorded): Path<forms::RecordedDate>,
     Json(data): Json<forms::Workout>,
 ) -> ServerResponse<()> {
-    // Delete the exercises for this date
-    persistence::exercises::delete_by_date(claims.id, recorded.0, &pool).await?;
-
-    // Get the ID of the workout, either by creating a new one or getting the existing one
-    let workout_id = persistence::workouts::create_or_fetch(claims.id, recorded.0, &pool).await?;
-
-    // Insert each of the exercises based on the returned identifier
-    for exercise in &data.exercises {
-        persistence::exercises::insert(workout_id, exercise, &pool).await?;
-    }
+    let workout_id =
+        persistence::workouts::replace(claims.id, recorded.0, &data.exercises, &pool).await?;
 
     tracing::info!(%workout_id, "Inserted/updated a workout in the new format");
 
