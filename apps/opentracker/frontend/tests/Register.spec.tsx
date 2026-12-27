@@ -35,7 +35,7 @@ test("users can register", async () => {
   await userEvent.type(passwordInput, PASSWORD);
 
   // Click the submit button
-  await userEvent.click(screen.getAllByText("Register").at(1));
+  await userEvent.click(screen.getAllByText("Register").at(1)!);
 
   // Wait until we can see the dashboard
   await waitFor(() => expect(screen.getByText("Dashboard")).toBeDefined());
@@ -58,7 +58,7 @@ test("failed registrations do not show the dashboard", async () => {
   await userEvent.type(passwordInput, PASSWORD);
 
   // Click the submit button
-  await userEvent.click(screen.getAllByText("Register").at(1));
+  await userEvent.click(screen.getAllByText("Register").at(1)!);
 
   await expect(
     waitFor(() => screen.getByText("Dashboard")),

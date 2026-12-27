@@ -85,7 +85,8 @@ afterAll(() => server.close());
 test("initially uses the current date", () => {
   render(<WorkoutForm />);
 
-  const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const recordedInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   expect(recordedInput.value).toBe(CURRENT_DATE);
 });
 
@@ -93,7 +94,8 @@ test("users can change the recorded date", () => {
   render(<WorkoutForm />);
 
   // Change the value by picking a date
-  const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const recordedInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(recordedInput, { target: { value: SELECTED_DATE } });
 
   expect(recordedInput.value).toBe(SELECTED_DATE);
@@ -179,7 +181,8 @@ test("date can be changed and then workouts can be uploaded", async () => {
   render(<WorkoutForm />);
 
   // Change the date
-  const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const recordedInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(recordedInput, { target: { value: SELECTED_DATE } });
 
   // Check the workout has loaded
