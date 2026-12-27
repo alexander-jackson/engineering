@@ -93,7 +93,7 @@ const DatedLineGraph = (props: Props) => {
   const [minDate, setMinDate] = useState(defaultMinDate);
   const [mode, setMode] = useState(TimePeriodMode.Fixed);
   const [customMinDate, setCustomMinDate] = useState(defaultMinDate);
-  const [customMaxDate, setCustomMaxDate] = useState(NOW);
+  const [customMaxDate, setCustomMaxDate] = useState<DateTime>(NOW);
 
   const resolvedMinDate =
     mode === TimePeriodMode.Fixed ? minDate : customMinDate;
@@ -225,7 +225,7 @@ const DatedLineGraph = (props: Props) => {
             <InputGroup.Text>Start</InputGroup.Text>
             <Form.Control
               type="date"
-              value={customMinDate.toISODate()}
+              value={customMinDate.toISODate() ?? ""}
               onChange={(e) =>
                 setCustomMinDate(DateTime.fromISO(e.target.value))
               }
@@ -236,7 +236,7 @@ const DatedLineGraph = (props: Props) => {
             <InputGroup.Text>End</InputGroup.Text>
             <Form.Control
               type="date"
-              value={customMaxDate.toISODate()}
+              value={customMaxDate.toISODate() ?? ""}
               onChange={(e) =>
                 setCustomMaxDate(DateTime.fromISO(e.target.value))
               }
