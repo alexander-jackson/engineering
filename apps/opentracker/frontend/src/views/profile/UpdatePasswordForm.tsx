@@ -1,4 +1,5 @@
 import axios, { AxiosError } from "axios";
+import Alert from "react-bootstrap/Alert";
 import Container from "react-bootstrap/Container";
 import Form from "react-bootstrap/Form";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
@@ -20,6 +21,9 @@ const UpdatePasswordForm = () => {
       return axios.post(`/profile/update-password`, payload);
     },
   });
+
+  const isCurrentPasswordIncorrect =
+    (mutation.error as AxiosError | null)?.response?.status === 403;
 
   return (
     <Container>
@@ -65,6 +69,11 @@ const UpdatePasswordForm = () => {
           state={mutation.status}
           error={mutation.error as AxiosError}
         />
+        {isCurrentPasswordIncorrect && (
+          <Alert variant="danger" className="my-3 text-center">
+            Your current password is incorrect.
+          </Alert>
+        )}
       </Form>
     </Container>
   );
