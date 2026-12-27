@@ -66,7 +66,7 @@ impl Claims {
                     .ok()
                     .map(|v| v.claims)
             })
-            .ok_or(ServerError::UNPROCESSABLE_ENTITY)
+            .ok_or(ServerError::UNAUTHORIZED)
     }
 }
 
@@ -83,5 +83,22 @@ impl<State: Sync> FromRequestParts<State> for Claims {
             .and_then(|v| v.to_str().ok());
 
         Self::from_authorization_header(authorization)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use axum::http::StatusCode;
+    use axum::response::IntoResponse;
+
+    use super::Claims;
+
+    #[test]
+    fn requests_without_a_bearer_token_are_unauthorized() {
+        for header in [None, Some("Basic abc")] {
+            let error = Claims::from_authorization_header(header).unwrap_err();
+
+            assert_eq!(error.into_response().status(), StatusCode::UNAUTHORIZED);
+        }
     }
 }

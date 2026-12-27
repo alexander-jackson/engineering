@@ -87,7 +87,8 @@ pub async fn update_password(
     // Validate their password
     if !bcrypt::verify(payload.current_password, &user.password)? {
         tracing::warn!("Existing password did not match what was stored in the database");
-        return Err(ServerError::UNAUTHORIZED);
+        // Not `UNAUTHORIZED`, which tells clients that their session is no longer valid
+        return Err(ServerError::FORBIDDEN);
     }
 
     // Passwords matched, so update to the new one
