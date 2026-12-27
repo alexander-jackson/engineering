@@ -16,6 +16,9 @@ const server = setupServer(
   http.get(endpoint("/preferences"), () => {
     return HttpResponse.json("something");
   }),
+  http.get(endpoint("/workouts/statistics"), () => {
+    return HttpResponse.json({});
+  }),
   http.get(endpoint("/email/status"), () => {
     return HttpResponse.json({ email: "example@address.com", verified: true });
   }),

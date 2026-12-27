@@ -7,6 +7,9 @@ import render, { endpoint } from "./utils";
 import HistoricalWorkouts from "~/views/HistoricalWorkouts";
 
 const server = setupServer(
+  http.get(endpoint("/preferences"), () => {
+    return HttpResponse.json({ repSetNotation: "SetsThenReps" });
+  }),
   http.get(endpoint("/workouts"), () => {
     return HttpResponse.json([
       {
