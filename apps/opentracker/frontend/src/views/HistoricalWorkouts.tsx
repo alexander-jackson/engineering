@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import axios from "axios";
+import Alert from "react-bootstrap/Alert";
 import Card from "react-bootstrap/Card";
 import ListGroup from "react-bootstrap/ListGroup";
 import { useQuery } from "@tanstack/react-query";
@@ -26,12 +27,12 @@ const renderGroup = (group: ExerciseDetails, index: number) => {
   const { weight, reps, sets, rpe } = group;
 
   return (
-    <>
-      <Card.Text key={index}>
+    <Fragment key={index}>
+      <Card.Text>
         {weight}kg for <RepSetView reps={reps} sets={sets} />
       </Card.Text>
       <ExertionIndicator rpe={rpe} />
-    </>
+    </Fragment>
   );
 };
 
@@ -92,7 +93,13 @@ const HistoricalWorkouts = () => {
     <>
       <Title value="Historical Workouts" />
 
-      {workouts.map(renderWorkout)}
+      {workouts ? (
+        workouts.map(renderWorkout)
+      ) : (
+        <Alert variant="danger" className="m-2 text-center">
+          Failed to load your workout history. Please try again later.
+        </Alert>
+      )}
     </>
   );
 };
