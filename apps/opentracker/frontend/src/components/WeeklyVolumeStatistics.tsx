@@ -34,7 +34,7 @@ const VolumePill = ({ name, lastWeek, weekBefore }: VolumePillProps) => {
   });
 
   return (
-    <Col key={name}>
+    <Col>
       <div className="d-flex align-items-center border border-secondary rounded p-3 mb-2">
         <div className="flex-shrink-0">
           <VariantIcon
@@ -136,7 +136,12 @@ const WeeklyVolumeStatistics = () => {
 
       <Row xs={1} lg={2}>
         {volumes.map(({ name, lastWeek, weekBefore }) => (
-          <VolumePill name={name} lastWeek={lastWeek} weekBefore={weekBefore} />
+          <VolumePill
+            key={name}
+            name={name}
+            lastWeek={lastWeek}
+            weekBefore={weekBefore}
+          />
         ))}
       </Row>
     </Fragment>
