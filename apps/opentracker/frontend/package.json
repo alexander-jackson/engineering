@@ -60,7 +60,7 @@
     "@rsbuild/plugin-react": "^2.1.1",
     "jest-environment-jsdom": "^30.5.2",
     "jest-fixed-jsdom": "^0.0.11",
-    "msw": "^2.15.0",
+    "msw": "^3.0.13",
     "prettier": "3.10.3"
   },
   "jest": {
@@ -71,6 +71,9 @@
     "collectCoverageFrom": [
       "src/**/*.{js,jsx,ts,tsx}",
       "!src/**/*.d.ts"
+    ],
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
     ],
     "setupFilesAfterEnv": [],
     "testMatch": [
@@ -95,7 +98,7 @@
       ]
     },
     "transformIgnorePatterns": [
-      "[/\\\\]node_modules[/\\\\](?!(react-chartjs-2|chartjs-adapter-luxon|rettime|until-async|@open-draft[/\\\\]deferred-promise)[/\\\\]).+\\.(js|jsx|mjs|cjs|ts|tsx)$"
+      "[/\\\\]node_modules[/\\\\](?!(react-chartjs-2|chartjs-adapter-luxon)[/\\\\]).+\\.(js|jsx|mjs|cjs|ts|tsx)$"
     ],
     "modulePaths": [],
     "moduleNameMapper": {
