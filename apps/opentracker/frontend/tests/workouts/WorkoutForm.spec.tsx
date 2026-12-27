@@ -14,7 +14,6 @@ import WorkoutForm from "~/views/workouts/WorkoutForm";
 
 const RECORDED_DATE_LABEL = "Date";
 const SELECTED_DATE = "2022-01-11";
-const DATE_WITH_NO_EXERCISES = "2022-01-13";
 const CURRENT_DATE = DateTime.now().toISODate();
 
 const EMAIL = "some@email.com";
@@ -59,9 +58,6 @@ const server = setupServer(
   http.get(endpoint(`/workouts/${SELECTED_DATE}`), () => {
     return HttpResponse.json(EXERCISES_FOR_SELECTED);
   }),
-  http.get(endpoint(`/workouts/${DATE_WITH_NO_EXERCISES}`), () => {
-    return new HttpResponse(null, { status: 404 });
-  }),
   http.post(endpoint(`/exercises/unique`), () => {
     return HttpResponse.json(UNIQUE_EXERCISES);
   }),
@@ -79,7 +75,26 @@ const server = setupServer(
   }),
 );
 
+const formatDate = (date: string) =>
+  DateTime.fromISO(date).toLocaleString(DateTime.DATE_HUGE);
+
+const serverError = () => new HttpResponse(null, { status: 500 });
+
+const waitForExercises = async (exercises: { variant: string }[]) => {
+  for (const exercise of exercises) {
+    await screen.findByAltText(`${exercise.variant} icon (black)`);
+  }
+};
+
+const confirmWorkoutDeletion = async () => {
+  await userEvent.click(screen.getByRole("button", { name: "delete-workout" }));
+  await userEvent.click(
+    screen.getByRole("button", { name: "confirm-pending-action" }),
+  );
+};
+
 beforeAll(() => server.listen());
+afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
 test("initially uses the current date", () => {
@@ -147,6 +162,7 @@ test("initial form displays a button to delete workouts", async () => {
 
 test("initial form can be used to submit a workout", async () => {
   render(<WorkoutForm />);
+  await waitForExercises(EXERCISES_FOR_TODAY);
 
   // Bring up the exercise modal
   const button = screen.getByRole("button", { name: "add-exercise" });
@@ -250,4 +266,78 @@ test("cancelling the delete workout confirmation does not delete exercises", asy
       screen.getByAltText(`${exercise.variant} icon (black)`),
     );
   }
+});
+
+test("a workout that fails to load can't be edited until retried", async () => {
+  server.use(http.get(endpoint(`/workouts/${CURRENT_DATE}`), serverError));
+  render(<WorkoutForm />);
+
+  await screen.findByText("Failed to load the workout for this date.");
+
+  for (const name of ["add-exercise", "delete-workout"]) {
+    const button = screen.getByRole<HTMLButtonElement>("button", { name });
+    expect(button.disabled).toBe(true);
+  }
+
+  server.resetHandlers();
+  await userEvent.click(screen.getByRole("button", { name: "Retry" }));
+
+  await waitForExercises(EXERCISES_FOR_TODAY);
+  const button = screen.getByRole<HTMLButtonElement>("button", {
+    name: "add-exercise",
+  });
+  expect(button.disabled).toBe(false);
+});
+
+test("users are told when saving a workout fails", async () => {
+  server.use(http.put(endpoint(`/workouts/${CURRENT_DATE}`), serverError));
+  render(<WorkoutForm />);
+  await waitForExercises(EXERCISES_FOR_TODAY);
+
+  // Add another exercise, using the previous one for the values
+  await userEvent.click(screen.getByRole("button", { name: "add-exercise" }));
+  await userEvent.click(screen.getByRole("button", { name: "modal-submit" }));
+
+  await screen.findByText(
+    `Failed to save the workout for ${formatDate(CURRENT_DATE)}.`,
+    {
+      exact: false,
+    },
+  );
+});
+
+test("a failed deletion keeps the date and exercises", async () => {
+  server.use(http.delete(endpoint(`/workouts/${SELECTED_DATE}`), serverError));
+  render(<WorkoutForm />);
+
+  const dateInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
+  fireEvent.change(dateInput, { target: { value: SELECTED_DATE } });
+  await waitForExercises(EXERCISES_FOR_SELECTED);
+
+  await confirmWorkoutDeletion();
+
+  await screen.findByText(
+    `Failed to delete the workout for ${formatDate(SELECTED_DATE)}.`,
+  );
+  expect(dateInput.value).toBe(SELECTED_DATE);
+  await waitForExercises(EXERCISES_FOR_SELECTED);
+});
+
+test("deleting a workout returns to the current date", async () => {
+  server.use(
+    http.delete(endpoint(`/workouts/${SELECTED_DATE}`), () => {
+      return new HttpResponse(null, { status: 200 });
+    }),
+  );
+  render(<WorkoutForm />);
+
+  const dateInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
+  fireEvent.change(dateInput, { target: { value: SELECTED_DATE } });
+  await waitForExercises(EXERCISES_FOR_SELECTED);
+
+  await confirmWorkoutDeletion();
+
+  await waitFor(() => expect(dateInput.value).toBe(CURRENT_DATE));
 });
