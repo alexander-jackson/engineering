@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { Route, Routes, Navigate, useLocation } from "react-router";
 
 import Welcome from "~/views/Welcome";
@@ -15,7 +16,7 @@ import VerifyEmail from "~/views/VerifyEmail";
 
 import { useAppSelector } from "~/store/hooks";
 
-const AuthorisedRoute = ({ children }: { children: JSX.Element }) => {
+const AuthorisedRoute = ({ children }: { children: ReactElement }) => {
   const user = useAppSelector((state) => state.user);
   const location = useLocation();
 
