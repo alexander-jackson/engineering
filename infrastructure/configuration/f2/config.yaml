@@ -132,7 +132,7 @@ services:
 
   opentracker-backend:
     image: alexanderjackson/opentracker-backend
-    tag: 20261227-1719
+    tag: 20261227-1732
     routes:
       - host: opentracker.app
         prefix: /api
