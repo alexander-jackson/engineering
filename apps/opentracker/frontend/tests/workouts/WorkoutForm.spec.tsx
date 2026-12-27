@@ -65,6 +65,12 @@ const server = setupServer(
   http.post(endpoint(`/exercises/unique`), () => {
     return HttpResponse.json(UNIQUE_EXERCISES);
   }),
+  http.post(endpoint(`/exercises/last-session`), () => {
+    return HttpResponse.json(null);
+  }),
+  http.post(endpoint(`/exercises/best-session`), () => {
+    return HttpResponse.json(null);
+  }),
   http.put(endpoint(`/workouts/${CURRENT_DATE}`), () => {
     return new HttpResponse(null, { status: 200 });
   }),

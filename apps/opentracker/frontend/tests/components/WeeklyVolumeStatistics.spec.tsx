@@ -5,6 +5,9 @@ import { screen, waitFor } from "@testing-library/react";
 import render, { endpoint } from "../utils";
 import WeeklyVolumeStatistics from "~/components/WeeklyVolumeStatistics";
 
+// jsdom has no canvas for Chart.js to draw on
+jest.mock("~/components/DoughnutChart");
+
 const server = setupServer(
   http.get(endpoint("/workouts/statistics"), () => {
     return HttpResponse.json({
