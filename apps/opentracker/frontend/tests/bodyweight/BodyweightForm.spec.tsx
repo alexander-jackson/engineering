@@ -39,7 +39,8 @@ afterAll(() => server.close());
 test("initially uses the current date", () => {
   render(<BodyweightForm />);
 
-  const recordedInput = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const recordedInput =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   expect(recordedInput.value).toBe(CURRENT_DATE);
 });
 
@@ -47,7 +48,8 @@ test("form is prefilled by the current date value", async () => {
   render(<BodyweightForm />);
 
   await waitFor(() => {
-    const bodyweightInput = screen.getByLabelText(BODYWEIGHT_LABEL);
+    const bodyweightInput =
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL);
     expect(bodyweightInput.value).toBe(CURRENT_BODYWEIGHT.toString());
   });
 });
@@ -57,7 +59,8 @@ test("users can submit the initial form", async () => {
 
   // Wait for the initial value to load
   await waitFor(() => {
-    const bodyweightInput = screen.getByLabelText(BODYWEIGHT_LABEL);
+    const bodyweightInput =
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL);
     expect(bodyweightInput.value).toBe(CURRENT_BODYWEIGHT.toString());
   });
 
@@ -74,7 +77,8 @@ test("users can change the date", () => {
   render(<BodyweightForm />);
 
   // Find the recorded field and change it
-  const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const inputField =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Expect the value to be correct
@@ -85,14 +89,15 @@ test("changing the date loads the bodyweight for that day", async () => {
   render(<BodyweightForm />);
 
   // Find the recorded field and change it
-  const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const inputField =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Check that the loaded bodyweight is correct
   await waitFor(() =>
-    expect(screen.getByLabelText(BODYWEIGHT_LABEL).value).toBe(
-      SELECTED_BODYWEIGHT.toString(),
-    ),
+    expect(
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL).value,
+    ).toBe(SELECTED_BODYWEIGHT.toString()),
   );
 });
 
@@ -100,14 +105,15 @@ test("users can submit forms after changing the date", async () => {
   render(<BodyweightForm />);
 
   // Find the recorded field and change it
-  const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const inputField =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
   // Check that the loaded bodyweight is correct
   await waitFor(() =>
-    expect(screen.getByLabelText(BODYWEIGHT_LABEL).value).toBe(
-      SELECTED_BODYWEIGHT.toString(),
-    ),
+    expect(
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL).value,
+    ).toBe(SELECTED_BODYWEIGHT.toString()),
   );
 
   // Try and submit the form
@@ -123,10 +129,12 @@ test("users can change their bodyweight", async () => {
   render(<BodyweightForm />);
 
   // Find the recorded field and change it
-  const inputField = screen.getByLabelText(RECORDED_DATE_LABEL);
+  const inputField =
+    screen.getByLabelText<HTMLInputElement>(RECORDED_DATE_LABEL);
   fireEvent.change(inputField, { target: { value: SELECTED_DATE } });
 
-  const bodyweightField = screen.getByLabelText(BODYWEIGHT_LABEL);
+  const bodyweightField =
+    screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL);
 
   // Check that the loaded bodyweight is correct
   await waitFor(() =>
@@ -156,7 +164,8 @@ test("users can delete their bodyweight values", async () => {
 
   // Wait for the initial value to be rendered
   await waitFor(() => {
-    const bodyweightInput = screen.getByLabelText(BODYWEIGHT_LABEL);
+    const bodyweightInput =
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL);
     expect(bodyweightInput.value).toBe(CURRENT_BODYWEIGHT.toString());
   });
 
@@ -166,6 +175,8 @@ test("users can delete their bodyweight values", async () => {
 
   // Ensure we removed the current value
   await waitFor(() =>
-    expect(screen.getByLabelText(BODYWEIGHT_LABEL).value).toBe(""),
+    expect(
+      screen.getByLabelText<HTMLInputElement>(BODYWEIGHT_LABEL).value,
+    ).toBe(""),
   );
 });

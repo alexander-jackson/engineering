@@ -8,7 +8,7 @@ const TITLE = "Suggestions";
 const NO_RESULT_TITLE = "No Suggestions";
 
 test("component renders all options if nothing specified", () => {
-  render(<Search haystack={HAYSTACK} />);
+  render(<Search onClick={() => {}} haystack={HAYSTACK} />);
 
   expect(screen.getByText(TITLE)).toBeDefined();
 
@@ -21,7 +21,7 @@ test.each([
   ["oran", ["orange"]],
   ["app", ["apple"]],
 ])("search displays the expected results for '%s'", (needle, expected) => {
-  render(<Search haystack={HAYSTACK} needle={needle} />);
+  render(<Search onClick={() => {}} haystack={HAYSTACK} needle={needle} />);
 
   expect(screen.getByText(TITLE)).toBeDefined();
 
@@ -29,13 +29,13 @@ test.each([
 });
 
 test("nothing is shown on an exact match", () => {
-  render(<Search haystack={HAYSTACK} needle="apple" />);
+  render(<Search onClick={() => {}} haystack={HAYSTACK} needle="apple" />);
 
   expect(screen.queryByText(TITLE)).toBeNull();
 });
 
 test("different heading is shown if there are no matches", () => {
-  render(<Search haystack={HAYSTACK} needle="kwargs" />);
+  render(<Search onClick={() => {}} haystack={HAYSTACK} needle="kwargs" />);
 
   expect(screen.queryByText(TITLE)).toBeNull();
   expect(screen.getByText(NO_RESULT_TITLE)).toBeDefined();
@@ -44,7 +44,7 @@ test("different heading is shown if there are no matches", () => {
 test.each(["", "some search value"])(
   "empty haystack shows nothing for search of '%s'",
   (needle) => {
-    render(<Search haystack={[]} needle={needle} />);
+    render(<Search onClick={() => {}} haystack={[]} needle={needle} />);
 
     expect(screen.queryByText(TITLE)).toBeNull();
     expect(screen.queryByText(NO_RESULT_TITLE)).toBeNull();

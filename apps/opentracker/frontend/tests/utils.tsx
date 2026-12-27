@@ -1,28 +1,38 @@
+import type { ReactElement, ReactNode } from "react";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
-import { render as rtlRender } from "@testing-library/react";
+import {
+  render as rtlRender,
+  type RenderOptions,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import { reducer } from "~/store";
+import { reducer, type RootState } from "~/store";
 import Router from "~/Router";
 
+const createStore = (preloadedState?: RootState) =>
+  configureStore({ reducer, preloadedState });
+
+type Options = Omit<RenderOptions, "wrapper"> & {
+  preloadedState?: RootState;
+  store?: ReturnType<typeof createStore>;
+  routerSettings?: { initialEntries: string[] };
+};
+
 const render = (
-  component,
+  component: ReactElement,
   {
     preloadedState,
-    store = configureStore({
-      reducer,
-      preloadedState,
-    }),
+    store = createStore(preloadedState),
     routerSettings,
     ...renderOptions
-  } = {},
+  }: Options = {},
 ) => {
   const queryClient = new QueryClient();
 
   if (!routerSettings) {
-    const Wrapper = ({ children }) => (
+    const Wrapper = ({ children }: { children: ReactNode }) => (
       <Provider store={store}>
         <QueryClientProvider client={queryClient}>
           {children}
@@ -33,11 +43,11 @@ const render = (
     return rtlRender(component, { wrapper: Wrapper, ...renderOptions });
   }
 
-  const Wrapper = ({ children }) => (
+  const Wrapper = () => (
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <MemoryRouter initialEntries={routerSettings.initialEntries}>
-          <Router>{children}</Router>
+          <Router />
         </MemoryRouter>
       </QueryClientProvider>
     </Provider>
