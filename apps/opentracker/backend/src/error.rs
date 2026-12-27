@@ -22,6 +22,7 @@ pub struct ServerError {
 
 impl ServerError {
     pub const UNAUTHORIZED: Self = Self::new(StatusCode::UNAUTHORIZED);
+    pub const FORBIDDEN: Self = Self::new(StatusCode::FORBIDDEN);
     pub const NOT_FOUND: Self = Self::new(StatusCode::NOT_FOUND);
     pub const CONFLICT: Self = Self::new(StatusCode::CONFLICT);
     pub const UNPROCESSABLE_ENTITY: Self = Self::new(StatusCode::UNPROCESSABLE_ENTITY);
