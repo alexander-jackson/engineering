@@ -120,7 +120,7 @@ secrets:
 services:
   opentracker-frontend:
     image: alexanderjackson/opentracker-frontend
-    tag: 20261227-1431
+    tag: 20261227-1435
     routes:
       - host: opentracker.app
         port: 80
