@@ -280,3 +280,35 @@ async fn workouts_can_be_deleted(pool: PgPool) -> sqlx::Result<()> {
 
     Ok(())
 }
+
+#[sqlx::test]
+async fn failing_to_replace_a_workout_keeps_the_previous_exercises(
+    pool: PgPool,
+) -> sqlx::Result<()> {
+    let user_id = some_user(&pool).await?;
+    let recorded = date(15, 1, 2022);
+
+    let squat = |description: &str| forms::Exercise {
+        variant: forms::ExerciseVariant::Squat,
+        description: String::from(description),
+        weight: 150.0,
+        reps: 1,
+        sets: 1,
+        rpe: None,
+    };
+
+    persistence::workouts::replace(user_id, recorded, &[squat("Competition")], &pool).await?;
+
+    // Postgres rejects null bytes in text, so the second insert fails after the first succeeds
+    let replacement = [squat("Paused"), squat("\0")];
+    let result = persistence::workouts::replace(user_id, recorded, &replacement, &pool).await;
+
+    assert!(result.is_err());
+
+    let exercises =
+        persistence::workouts::fetch_exercises_for_workout(user_id, recorded, &pool).await?;
+
+    assert_eq!(exercises, vec![squat("Competition")]);
+
+    Ok(())
+}

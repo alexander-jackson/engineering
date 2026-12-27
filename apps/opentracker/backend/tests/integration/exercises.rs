@@ -107,7 +107,7 @@ async fn workout_exercises_can_be_deleted(pool: PgPool) -> sqlx::Result<()> {
     assert!(exercises.len() > 0);
 
     // Delete and check we have none
-    persistence::exercises::delete_by_date(user_id, recorded, &pool).await?;
+    persistence::exercises::delete_by_date(user_id, recorded, &mut *pool.acquire().await?).await?;
     let exercises = persistence::exercises::fetch_for_workout(workout_id, &pool).await?;
 
     assert!(exercises.is_empty());
