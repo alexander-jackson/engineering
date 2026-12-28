@@ -16,7 +16,7 @@ foundation-shutdown = { version = "0.1.0", path = "../foundation/shutdown" }
 humantime = "2.1.0"
 reqwest.workspace = true
 serde = { version = "1.0.216", features = ["derive"] }
-sqlx = { version = "0.8.2", default-features = false, features = ["chrono", "macros", "migrate", "postgres", "runtime-tokio-rustls", "uuid"] }
+sqlx = { version = "0.9", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki", "chrono", "macros", "migrate", "uuid"] }
 foundation-templating = { version = "0.1.0", path = "../foundation/templating" }
 tokio = { version = "1.41.0", features = ["macros", "rt", "net"] }
 tokio-rustls = "0.26"

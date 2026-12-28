@@ -16,7 +16,7 @@ moka = { version = "0.12.15", features = ["future"] }
 pico-args = "0.5.0"
 pulldown-cmark = "0.13.4"
 serde = { workspace = true, features = ["derive"] }
-sqlx = { version = "0.8.0", features = ["postgres", "runtime-tokio-rustls", "uuid", "chrono"] }
+sqlx = { version = "0.9", features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki", "uuid", "chrono"] }
 foundation-templating = { version = "0.1.0", path = "../foundation/templating" }
 tokio = { version = "1.39.3", features = ["rt-multi-thread", "macros"] }
 tower = { version = "0.5.0", features = ["tracing"] }
