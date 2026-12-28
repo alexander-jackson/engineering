@@ -14,7 +14,7 @@ foundation-http-server = { version = "0.1.0", path = "../foundation/http-server"
 foundation-init = { version = "0.1.0", path = "../foundation/init", features = ["metrics"] }
 foundation-shutdown = { version = "0.1.0", path = "../foundation/shutdown" }
 foundation-telemetry = { version = "0.1.0", path = "../foundation/telemetry" }
-git2 = { version = "0.21.0", default-features = false, features = ["ssh"] }
+git2 = { version = "0.22.0", default-features = false, features = ["ssh"] }
 pico-args = "0.5.0"
 serde = { workspace = true, features = ["derive"] }
 tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }
