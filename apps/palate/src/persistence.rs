@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use chrono::{DateTime, Utc};
 use color_eyre::eyre::{Result, eyre};
 use sqlx::PgPool;
@@ -21,10 +23,10 @@ impl Role {
     }
 }
 
-impl TryFrom<&str> for Role {
-    type Error = color_eyre::Report;
+impl FromStr for Role {
+    type Err = color_eyre::Report;
 
-    fn try_from(value: &str) -> Result<Self> {
+    fn from_str(value: &str) -> Result<Self> {
         match value {
             "system" => Ok(Self::System),
             "user" => Ok(Self::User),
@@ -164,7 +166,7 @@ pub async fn select_conversation(
         .into_iter()
         .map(|row| {
             Ok(Message {
-                role: Role::try_from(row.role.as_str())?,
+                role: row.role.parse()?,
                 content: row.content,
                 created_at: row.created_at,
             })

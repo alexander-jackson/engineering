@@ -336,7 +336,7 @@ mod tests {
         prompt: &str,
         threshold: f64,
     ) -> Result<QuestionUid> {
-        let prompt = Prompt::try_from(prompt)?;
+        let prompt = prompt.parse::<Prompt>()?;
         let threshold = Threshold::try_from(threshold)?;
 
         insert_question(tx, &prompt, threshold).await

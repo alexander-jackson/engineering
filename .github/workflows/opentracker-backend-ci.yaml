@@ -2,6 +2,7 @@ on:
   pull_request:
     branches: ["master"]
     paths:
+    - "apps/Cargo.*"
     - ".github/workflows/opentracker-backend-ci.yaml"
     - "apps/opentracker/backend/**"
 

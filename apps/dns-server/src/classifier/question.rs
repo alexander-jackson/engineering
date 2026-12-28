@@ -1,5 +1,6 @@
 use std::fmt;
 use std::ops::Deref;
+use std::str::FromStr;
 
 use serde::Deserialize;
 
@@ -68,10 +69,10 @@ impl TryFrom<String> for Prompt {
     }
 }
 
-impl TryFrom<&str> for Prompt {
-    type Error = PromptError;
+impl FromStr for Prompt {
+    type Err = PromptError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         value.to_string().try_into()
     }
 }
@@ -131,15 +132,15 @@ mod tests {
 
     #[test]
     fn prompts_are_trimmed() {
-        let prompt = Prompt::try_from("  Is this a proxy?\n").unwrap();
+        let prompt = "  Is this a proxy?\n".parse::<Prompt>().unwrap();
 
         assert_eq!(&*prompt, "Is this a proxy?");
     }
 
     #[test]
     fn blank_prompts_are_rejected() {
-        assert_eq!(Prompt::try_from(""), Err(PromptError::Blank));
-        assert_eq!(Prompt::try_from(" \t\n"), Err(PromptError::Blank));
+        assert_eq!("".parse::<Prompt>(), Err(PromptError::Blank));
+        assert_eq!(" \t\n".parse::<Prompt>(), Err(PromptError::Blank));
     }
 
     #[test]

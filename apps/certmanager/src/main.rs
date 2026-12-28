@@ -28,7 +28,7 @@ use crate::watcher::Watcher;
 #[tokio::main]
 async fn main() -> Result<()> {
     let (config, pool) = foundation_init::run_with_bootstrap::<Configuration>().await?;
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 
     let sdk_config = foundation_credentials::load().await?;
     let route53_client = aws_sdk_route53::Client::new(&sdk_config);

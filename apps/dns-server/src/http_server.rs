@@ -345,7 +345,7 @@ mod tests {
 
     async fn add(questions: &MemoryQuestions, prompt: &str, threshold: f64) -> Result<QuestionUid> {
         questions
-            .add_question(&Prompt::try_from(prompt)?, Threshold::try_from(threshold)?)
+            .add_question(&prompt.parse::<Prompt>()?, Threshold::try_from(threshold)?)
             .await
     }
 

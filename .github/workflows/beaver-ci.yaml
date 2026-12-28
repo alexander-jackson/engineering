@@ -2,6 +2,7 @@ on:
   pull_request:
     branches: ["master"]
     paths:
+    - 'apps/Cargo.*'
     - 'apps/foundation/**'
     - 'apps/beaver/**'
     - '.github/workflows/beaver-ci.yaml'
