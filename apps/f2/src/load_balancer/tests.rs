@@ -177,7 +177,7 @@ async fn request_paths_are_proxied_downstream() -> Result<()> {
             let io = TokioIo::new(stream);
 
             Builder::new(TokioExecutor::new())
-                .serve_connection(io, service_fn(move |req| handle_health_checks(req)))
+                .serve_connection(io, service_fn(handle_health_checks))
                 .await
                 .unwrap();
         }

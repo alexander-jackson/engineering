@@ -104,7 +104,7 @@ async fn workout_exercises_can_be_deleted(pool: PgPool) -> sqlx::Result<()> {
     // Check we have some
     let exercises = persistence::exercises::fetch_for_workout(workout_id, &pool).await?;
 
-    assert!(exercises.len() > 0);
+    assert!(!exercises.is_empty());
 
     // Delete and check we have none
     persistence::exercises::delete_by_date(user_id, recorded, &mut *pool.acquire().await?).await?;
@@ -164,7 +164,7 @@ async fn exercises_can_be_renamed(pool: PgPool) -> sqlx::Result<()> {
     // Check the exercises for the workout look as expected
     let exercises = persistence::exercises::fetch_for_workout(workout_id, &pool).await?;
 
-    let expected_exercises = vec![
+    let expected_exercises = [
         forms::Exercise {
             variant: forms::ExerciseVariant::Bench,
             description: String::from("Competition"),

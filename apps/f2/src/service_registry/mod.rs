@@ -178,11 +178,11 @@ mod tests {
 
         registry.define(service, definition);
 
-        assert!(registry.definitions.get(service).is_some());
+        assert!(registry.definitions.contains_key(service));
 
         registry.undefine(service);
 
-        assert!(registry.definitions.get(service).is_none());
+        assert!(!registry.definitions.contains_key(service));
     }
 
     #[test]

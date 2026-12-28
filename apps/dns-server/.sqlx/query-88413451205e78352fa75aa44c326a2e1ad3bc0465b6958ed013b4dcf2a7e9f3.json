@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM domain_decision_content",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "88413451205e78352fa75aa44c326a2e1ad3bc0465b6958ed013b4dcf2a7e9f3"
+}

@@ -38,7 +38,7 @@ async fn read_full_body(response: Response) -> Result<String> {
     Ok(message)
 }
 
-fn get_response_header<'a, K: AsHeaderName>(response: &'a Response, header: K) -> Option<&'a str> {
+fn get_response_header<K: AsHeaderName>(response: &Response, header: K) -> Option<&str> {
     response.headers().get(header).and_then(|h| h.to_str().ok())
 }
 

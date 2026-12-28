@@ -219,7 +219,6 @@ fn calculate_sleep_duration(
 
 #[cfg(test)]
 mod tests {
-    use std::future::Future;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicU32, Ordering};
     use std::time::Duration;
@@ -243,12 +242,10 @@ mod tests {
             self.schedule
         }
 
-        fn run(&self) -> impl Future<Output = Result<()>> + Send + '_ {
-            async move {
-                self.counter.fetch_add(1, Ordering::SeqCst);
+        async fn run(&self) -> Result<()> {
+            self.counter.fetch_add(1, Ordering::SeqCst);
 
-                Ok(())
-            }
+            Ok(())
         }
     }
 

@@ -196,11 +196,11 @@ mod tests {
         let resolver = DynamicAuthenticationLevelResolver::new(Arc::clone(&config));
 
         assert!(matches!(
-            resolver.resolve(&domain1),
+            resolver.resolve(domain1),
             Some(AuthenticationLevel::Mutual)
         ));
         assert!(matches!(
-            resolver.resolve(&domain2),
+            resolver.resolve(domain2),
             Some(AuthenticationLevel::Standard)
         ));
 
@@ -215,11 +215,11 @@ mod tests {
         config.store(Arc::new(original_config));
 
         assert!(matches!(
-            resolver.resolve(&domain1),
+            resolver.resolve(domain1),
             Some(AuthenticationLevel::Mutual)
         ));
         assert!(matches!(
-            resolver.resolve(&domain2),
+            resolver.resolve(domain2),
             Some(AuthenticationLevel::Mutual)
         ));
     }

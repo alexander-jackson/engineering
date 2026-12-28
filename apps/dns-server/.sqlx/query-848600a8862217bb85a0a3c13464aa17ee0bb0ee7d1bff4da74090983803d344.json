@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                SELECT q.classifier_question_uid, ddq.score\n                FROM domain_decision_question ddq\n                JOIN domain_decision dd ON dd.id = ddq.domain_decision_id\n                JOIN classifier_question q ON q.id = ddq.classifier_question_id\n                WHERE dd.name = 'bad.example.com'\n                ORDER BY q.created_at\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "classifier_question_uid",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "score",
+        "type_info": "Float8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "848600a8862217bb85a0a3c13464aa17ee0bb0ee7d1bff4da74090983803d344"
+}

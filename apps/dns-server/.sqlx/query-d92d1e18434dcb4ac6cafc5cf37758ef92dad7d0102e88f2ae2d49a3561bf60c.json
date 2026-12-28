@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE domain_decision_content SET truncated = TRUE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "d92d1e18434dcb4ac6cafc5cf37758ef92dad7d0102e88f2ae2d49a3561bf60c"
+}

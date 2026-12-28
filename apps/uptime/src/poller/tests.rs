@@ -49,7 +49,7 @@ impl Notifier for MockSnsClient {
 
 async fn fetch_latest_query_status(pool: &PgPool, uri: &str) -> Result<Option<u16>> {
     let successes =
-        crate::persistence::fetch_origins_with_most_recent_success_metrics(&pool).await?;
+        crate::persistence::fetch_origins_with_most_recent_success_metrics(pool).await?;
 
     let status = successes
         .into_iter()
@@ -60,8 +60,7 @@ async fn fetch_latest_query_status(pool: &PgPool, uri: &str) -> Result<Option<u1
 }
 
 async fn fetch_latest_query_failure(pool: &PgPool, uri: &str) -> Result<Option<String>> {
-    let failures =
-        crate::persistence::fetch_origins_with_most_recent_failure_metrics(&pool).await?;
+    let failures = crate::persistence::fetch_origins_with_most_recent_failure_metrics(pool).await?;
 
     let failure_reason = failures
         .into_iter()

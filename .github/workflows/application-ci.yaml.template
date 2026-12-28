@@ -33,4 +33,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: rustup component add clippy
-      - run: cargo clippy --manifest-path apps/<application>/Cargo.toml -- -D warnings
+      - run: cargo clippy --manifest-path apps/<application>/Cargo.toml --all-targets -- -D warnings
