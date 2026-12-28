@@ -7,6 +7,7 @@ use tokio_rustls::TlsConnector;
 use tokio_rustls::rustls::client::danger::{
     HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier,
 };
+use tokio_rustls::rustls::crypto::aws_lc_rs;
 use tokio_rustls::rustls::pki_types::{CertificateDer, ServerName, UnixTime};
 use tokio_rustls::rustls::{ClientConfig, DigitallySignedStruct, SignatureScheme};
 use x509_parser::certificate::X509Certificate;
@@ -98,7 +99,7 @@ fn extract_certificate_expiry(cert_der: &[u8]) -> Result<DateTime<Utc>> {
 /// Check the certificate expiry for a given URI
 pub async fn check_certificate_expiry(_client: &Client, uri: &str) -> Result<DateTime<Utc>> {
     // Ensure crypto provider is installed
-    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
+    let _ = aws_lc_rs::default_provider().install_default();
 
     // Parse the URI to extract the host
     let url = uri.parse::<reqwest::Url>()?;
@@ -109,10 +110,12 @@ pub async fn check_certificate_expiry(_client: &Client, uri: &str) -> Result<Dat
 
     // Create a custom TLS configuration with our certificate capturer
     let cert_capture = Arc::new(CertificateCapture::new());
-    let mut tls_config = ClientConfig::builder()
-        .dangerous()
-        .with_custom_certificate_verifier(cert_capture.clone())
-        .with_no_client_auth();
+    let mut tls_config =
+        ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+            .with_safe_default_protocol_versions()?
+            .dangerous()
+            .with_custom_certificate_verifier(cert_capture.clone())
+            .with_no_client_auth();
 
     // Enable ALPN for HTTP/1.1 and HTTP/2
     tls_config.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];

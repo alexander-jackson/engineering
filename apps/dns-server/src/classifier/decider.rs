@@ -116,7 +116,7 @@ mod tests {
     fn question(prompt: &str) -> Question {
         Question {
             uid: QuestionUid::new(),
-            prompt: Prompt::try_from(prompt).unwrap(),
+            prompt: prompt.parse::<Prompt>().unwrap(),
             threshold: Threshold::try_from(0.5).unwrap(),
         }
     }

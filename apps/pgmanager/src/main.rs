@@ -7,6 +7,7 @@ use color_eyre::eyre::Result;
 use opentelemetry::KeyValue;
 use opentelemetry::metrics::Gauge;
 use rustls::ClientConfig;
+use rustls::crypto::aws_lc_rs;
 use tokio::time::Instant;
 use tokio_postgres::Client;
 use tokio_postgres::NoTls;
@@ -93,10 +94,12 @@ async fn connect(database_config: &TargetDatabaseConfiguration, database: &str) 
     pg_config.dbname(database);
 
     if database_config.ssl {
-        let tls_config = ClientConfig::builder()
-            .dangerous()
-            .with_custom_certificate_verifier(Arc::new(NoCertificateVerification))
-            .with_no_client_auth();
+        let tls_config =
+            ClientConfig::builder_with_provider(Arc::new(aws_lc_rs::default_provider()))
+                .with_safe_default_protocol_versions()?
+                .dangerous()
+                .with_custom_certificate_verifier(Arc::new(NoCertificateVerification))
+                .with_no_client_auth();
 
         let (client, connection) = pg_config
             .connect(MakeRustlsConnect::new(tls_config))

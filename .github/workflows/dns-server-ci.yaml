@@ -2,6 +2,7 @@ on:
   pull_request:
     branches: ["master"]
     paths:
+    - 'apps/Cargo.*'
     - 'apps/foundation/**'
     - 'apps/dns-server/**'
     - '.github/workflows/dns-server-ci.yaml'

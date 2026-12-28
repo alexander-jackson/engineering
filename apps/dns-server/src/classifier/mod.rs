@@ -473,7 +473,7 @@ mod tests {
     fn question(threshold: f64) -> Question {
         Question {
             uid: QuestionUid::new(),
-            prompt: Prompt::try_from("is it bad?").unwrap(),
+            prompt: "is it bad?".parse().unwrap(),
             threshold: Threshold::try_from(threshold).unwrap(),
         }
     }

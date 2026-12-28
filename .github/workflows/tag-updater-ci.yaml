@@ -2,6 +2,7 @@ on:
   pull_request:
     branches: ["master"]
     paths:
+    - 'apps/Cargo.*'
     - 'apps/foundation/**'
     - 'apps/tag-updater/**'
     - '.github/workflows/tag-updater-ci.yaml'
