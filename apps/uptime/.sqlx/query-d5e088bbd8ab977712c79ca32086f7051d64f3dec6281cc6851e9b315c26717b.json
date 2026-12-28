@@ -6,7 +6,13 @@
       {
         "ordinal": 0,
         "name": "queried_at",
-        "type_info": "Timestamptz"
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "query",
+            "name": "queried_at"
+          }
+        }
       }
     ],
     "parameters": {
