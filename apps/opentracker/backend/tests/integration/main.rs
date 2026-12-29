@@ -1,3 +1,4 @@
+mod api;
 mod bodyweights;
 mod exercises;
 mod preferences;

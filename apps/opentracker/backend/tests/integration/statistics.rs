@@ -525,3 +525,31 @@ async fn bodyweights_from_exactly_one_week_ago_are_considered_for_statistics(
 
     Ok(())
 }
+
+#[sqlx::test]
+async fn bodyweights_a_month_back_are_clamped_to_the_end_of_shorter_months(
+    pool: PgPool,
+) -> sqlx::Result<()> {
+    // (today, the earliest day in the past month, the day before it)
+    let cases = [
+        (date(31, 3, 2025), date(28, 2, 2025), date(27, 2, 2025)),
+        (date(31, 3, 2024), date(29, 2, 2024), date(28, 2, 2024)),
+        (date(15, 1, 2025), date(15, 12, 2024), date(14, 12, 2024)),
+    ];
+
+    for (index, (today, month_ago, too_old)) in cases.into_iter().enumerate() {
+        let email = format!("user-{index}@example.com");
+        let user_id = persistence::account::insert(&email, "", &pool).await?;
+
+        persistence::bodyweights::insert(user_id, 90.0, too_old, &pool).await?;
+        persistence::bodyweights::insert(user_id, 83.0, month_ago, &pool).await?;
+        persistence::bodyweights::insert(user_id, 82.0, today, &pool).await?;
+
+        let now = today.and_time(time(12, 0, 0)).and_utc();
+        let stats = persistence::statistics::get_bodyweight_statistics(user_id, &pool, now).await?;
+
+        assert_eq!(stats.increase_last_month, Some(-1.0), "{today}");
+    }
+
+    Ok(())
+}

@@ -21,3 +21,6 @@ tokio-postgres = "0.7.17"
 tokio-postgres-rustls = "0.14.0"
 tracing.workspace = true
 tracing-error = "0.2.0"
+
+[dev-dependencies]
+serde_yaml = "0.9.34"

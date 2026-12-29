@@ -52,3 +52,22 @@ fn default_openrouter_base_url() -> String {
 fn default_telegram_base_url() -> String {
     "https://api.telegram.org".to_owned()
 }
+
+#[cfg(test)]
+mod tests {
+    use chrono::Weekday;
+
+    use super::ScheduleConfig;
+
+    #[test]
+    fn schedules_name_the_weekday_in_short_form() {
+        // As written in the deployed and local configuration files
+        for (name, expected) in [("Sat", Weekday::Sat), ("Sun", Weekday::Sun)] {
+            let yaml = format!("weekday: {name}\nhour: 10\nminute: 30\n");
+            let schedule: ScheduleConfig = serde_yaml::from_str(&yaml).unwrap();
+
+            assert_eq!(schedule.weekday, expected);
+            assert_eq!((schedule.hour, schedule.minute), (10, 30));
+        }
+    }
+}
