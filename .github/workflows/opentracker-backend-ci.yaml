@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: postgresql://postgres:password@localhost:5432/postgres
+      JWT_KEY: test
     services:
       postgres:
         image: postgres

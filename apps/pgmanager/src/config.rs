@@ -53,3 +53,23 @@ impl From<&TargetDatabaseConfiguration> for tokio_postgres::Config {
         config
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use chrono::NaiveTime;
+
+    use super::BackupSchedule;
+
+    #[test]
+    fn daily_schedules_give_the_time_without_seconds() {
+        // As written in the deployed configuration file
+        let yaml = "type: daily\ntime: 22:30\n";
+        let schedule: BackupSchedule = serde_yaml::from_str(yaml).unwrap();
+
+        let BackupSchedule::Daily { time } = schedule else {
+            panic!("Expected a daily schedule");
+        };
+
+        assert_eq!(time, NaiveTime::from_hms_opt(22, 30, 0).unwrap());
+    }
+}
