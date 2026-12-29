@@ -88,7 +88,7 @@ async fn workout_exercises_can_be_queried(pool: PgPool) -> sqlx::Result<()> {
     // Fetch the workout itself
     let exercises = persistence::exercises::fetch_for_workout(id, &pool).await?;
 
-    let expected_exercises = vec![
+    let expected_exercises = [
         forms::Exercise {
             variant: forms::ExerciseVariant::Squat,
             description: String::from("Competition"),
@@ -191,7 +191,7 @@ async fn all_workouts_can_be_fetched_for_a_user(pool: PgPool) -> sqlx::Result<()
     let dated_exercises =
         persistence::workouts::fetch_with_exercises_between(user_id, start, end, &pool).await?;
 
-    let expected_values = vec![
+    let expected_values = [
         persistence::workouts::DatedExercise {
             recorded: RecordedDate(second_date),
             variant: forms::ExerciseVariant::Deadlift,

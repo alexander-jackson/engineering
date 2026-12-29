@@ -267,7 +267,9 @@ fn check_tls_tcp_proxy_works() -> Result<()> {
         .enable_all()
         .build()?
         .block_on(async {
-            let client_config = rustls::ClientConfig::builder()
+            let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+            let client_config = rustls::ClientConfig::builder_with_provider(provider)
+                .with_safe_default_protocol_versions()?
                 .dangerous()
                 .with_custom_certificate_verifier(Arc::new(AcceptAnyCert))
                 .with_no_client_auth();

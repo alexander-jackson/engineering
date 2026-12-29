@@ -80,7 +80,7 @@ async fn rep_personal_bests_can_be_queried(pool: PgPool) -> sqlx::Result<()> {
     )
     .await?;
 
-    let expected_values = vec![
+    let expected_values = [
         RepPersonalBest {
             weight: 175.0,
             reps: 1,
@@ -156,7 +156,7 @@ async fn rep_personal_bests_appear_once_per_rep_count(pool: PgPool) -> sqlx::Res
     )
     .await?;
 
-    let expected_values = vec![RepPersonalBest {
+    let expected_values = [RepPersonalBest {
         weight: 175.0,
         reps: 1,
         recorded: RecordedDate(workout_date),
@@ -225,7 +225,7 @@ async fn rep_personal_bests_appear_once_per_weight_and_rep_combination(
     )
     .await?;
 
-    let expected_values = vec![RepPersonalBest {
+    let expected_values = [RepPersonalBest {
         weight: 175.0,
         reps: 1,
         recorded: RecordedDate(workout_date),

@@ -70,4 +70,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo clippy --manifest-path apps/opentracker/backend/Cargo.toml -- -D warnings
+      - run: cargo clippy --manifest-path apps/opentracker/backend/Cargo.toml --all-targets -- -D warnings

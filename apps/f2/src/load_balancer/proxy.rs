@@ -152,13 +152,15 @@ mod tests {
     use crate::load_balancer::proxy::{extract_host, handle_request, map_request};
     use crate::service_registry::ServiceRegistry;
 
-    /// Gets all the dependencies required for calling `handle_request`.
-    fn get_dependencies() -> (
+    type Dependencies = (
         Arc<RwLock<ServiceRegistry>>,
         Arc<Mutex<SmallRng>>,
         Client<HttpConnector, Empty<Bytes>>,
         Arc<str>,
-    ) {
+    );
+
+    /// Gets all the dependencies required for calling `handle_request`.
+    fn get_dependencies() -> Dependencies {
         let service_registry = Arc::new(RwLock::new(ServiceRegistry::default()));
         let rng = Arc::new(Mutex::new(rand::make_rng()));
         let client = Client::builder(TokioExecutor::new()).build_http();
